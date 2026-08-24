@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial HUD - Secure PWA</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- PapaParse (CSV Reader) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+    <!-- Supabase JS Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        hudBg: '#0b0f19',
+                        hudCard: '#111827',
+                        hudBorder: '#1f2937',
+                        neonGreen: '#10b981',
+                        neonCyan: '#06b6d4',
+                        neonRed: '#ef4444'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-hudBg text-slate-100 min-h-screen p-4 md:p-8 font-sans">
+
+    <!-- LOGIN SCREEN (Muncul jika belum login) -->
+    <div id="loginScreen" class="flex items-center justify-center min-h-[80vh]">
+        <div class="bg-hudCard border border-hudBorder p-8 rounded-2xl w-full max-w-md shadow-2xl">
+            <h2 class="text-2xl font-black text-white mb-2 text-center">⚡ FINANCIAL HUD</h2>
+            <p class="text-xs text-slate-400 text-center mb-6">Silakan login untuk mengakses data keuangan Anda</p>
+            
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Email</label>
+                    <input type="email" id="emailInput" required class="w-full bg-hudBg border border-hudBorder rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-cyan-500" placeholder="email@domain.com">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Password</label>
+                    <input type="password" id="passwordInput" required class="w-full bg-hudBg border border-hudBorder rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-cyan-500" placeholder="••••••••">
+                </div>
+                <button type="submit" class="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-semibold py-2.5 rounded-lg transition shadow-lg shadow-cyan-900/40 text-sm">
+                    Masuk ke Dashboard
+                </button>
+            </form>
+            <p id="loginError" class="text-xs text-neonRed text-center mt-4 hidden"></p>
+        </div>
+    </div>
+
+    <!-- DASHBOARD SCREEN (Disembunyikan sebelum login) -->
+    <div id="dashboardScreen" class="hidden">
+        <!-- Header -->
+        <header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4 border-b border-hudBorder pb-4">
+            <div>
+                <h1 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+                    <span>⚡ FINANCIAL HUD</span>
+                </h1>
+                <p class="text-xs text-slate-400">Single Source of Truth Financial Analytics</p>
+            </div>
+            <div class="flex items-center gap-3 flex-wrap">
+                <label class="cursor-pointer bg-cyan-600 hover:bg-cyan-500 text-white px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 shadow-lg shadow-cyan-900/40">
+                    <span>📤 Import IvyWallet CSV</span>
+                    <input type="file" id="csvFileInput" accept=".csv" class="hidden" />
+                </label>
+                <button id="btnLogout" class="bg-red-950/60 hover:bg-red-900 border border-red-500/30 text-red-400 px-3 py-2 rounded-lg text-sm font-semibold transition">
+                    Keluar (Logout)
+                </button>
+            </div>
+        </header>
+
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <div class="bg-hudCard border border-hudBorder p-4 rounded-xl">
+                <p class="text-xs text-slate-400 mb-1">Total Transaksi</p>
+                <h2 class="text-xl md:text-2xl font-black text-white" id="kpiTotalTx">0</h2>
+            </div>
+            <div class="bg-hudCard border border-hudBorder p-4 rounded-xl">
+                <p class="text-xs text-slate-400 mb-1">Total Pemasukan</p>
+                <h2 class="text-xl md:text-2xl font-black text-neonGreen" id="kpiIncome">Rp 0</h2>
+            </div>
+            <div class="bg-hudCard border border-hudBorder p-4 rounded-xl">
+                <p class="text-xs text-slate-400 mb-1">Total Pengeluaran</p>
+                <h2 class="text-xl md:text-2xl font-black text-neonRed" id="kpiExpense">Rp 0</h2>
+            </div>
+            <div class="bg-hudCard border border-hudBorder p-4 rounded-xl">
+                <p class="text-xs text-slate-400 mb-1">Net Cashflow</p>
+                <h2 class="text-xl md:text-2xl font-black text-neonCyan" id="kpiNet">Rp 0</h2>
+            </div>
+        </div>
+
+        <!-- Main Chart -->
+        <div class="bg-hudCard border border-hudBorder p-5 rounded-xl mb-8">
+            <h3 class="text-sm font-bold text-slate-300 mb-4">Grafik Pemasukan & Pengeluaran Harian</h3>
+            <div class="h-64 md:h-80">
+                <canvas id="mainChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Masukkan kredensial Supabase Anda di sini:
+        const SUPABASE_URL = 'https://movcjscdntwckaslnumn.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1vdmNqc2NkbnR3Y2thc2xudW1uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUwNDU3ODUsImV4cCI6MjEwMDYyMTc4NX0.rGYGREApohqwSaArGr4DtZXeuUJ0OUE7QeOyNjpswv8';
+        
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        let myChart = null;
+
+        const loginScreen = document.getElementById('loginScreen');
+        const dashboardScreen = document.getElementById('dashboardScreen');
+        const loginForm = document.getElementById('loginForm');
+        const loginError = document.getElementById('loginError');
+        const btnLogout = document.getElementById('btnLogout');
+
+        // Cek status sesi saat halaman pertama kali dibuka
+        async function checkUserSession() {
+            const { data: { session } } = await supabase.auth.getSession();
+            if (session) {
+                showDashboard();
+            } else {
+                showLogin();
+            }
+        }
+
+        function showLogin() {
+            loginScreen.classList.remove('hidden');
+            dashboardScreen.classList.add('hidden');
+        }
+
+        function showDashboard() {
+            loginScreen.classList.add('hidden');
+            dashboardScreen.classList.remove('hidden');
+            loadDashboardData();
+        }
+
+        // Proses Login
+        loginForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            loginError.classList.add('hidden');
+
+            const email = document.getElementById('emailInput').value;
+            const password = document.getElementById('passwordInput').value;
+
+            const { data, error } = await supabase.auth.signInWithPassword({
+                email: email,
+                password: password,
+            });
+
+            if (error) {
+                loginError.innerText = 'Login Gagal: ' + error.message;
+                loginError.classList.remove('hidden');
+            } else {
+                showDashboard();
+            }
+        });
+
+        // Proses Logout
+        btnLogout.addEventListener('click', async function() {
+            await supabase.auth.signOut();
+            showLogin();
+        });
+
+        // Load Data Dashboard
+        async function loadDashboardData() {
+            const { data, error } = await supabase
+                .from('transactions')
+                .select('*')
+                .order('date', { ascending: true });
+
+            if (error) {
+                console.error('Gagal mengambil data:', error);
+                return;
+            }
+
+            let totalIncome = 0;
+            let totalExpense = 0;
+
+            data.forEach(tx => {
+                if (tx.type === 'INCOME') totalIncome += Number(tx.amount);
+                if (tx.type === 'EXPENSE') totalExpense += Number(tx.amount);
+            });
+
+            document.getElementById('kpiTotalTx').innerText = data.length;
+            document.getElementById('kpiIncome').innerText = 'Rp ' + totalIncome.toLocaleString('id-ID');
+            document.getElementById('kpiExpense').innerText = 'Rp ' + totalExpense.toLocaleString('id-ID');
+            document.getElementById('kpiNet').innerText = 'Rp ' + (totalIncome - totalExpense).toLocaleString('id-ID');
+
+            renderChart(data);
+        }
+
+        function renderChart(data) {
+            const ctx = document.getElementById('mainChart').getContext('2d');
+            
+            const dates = [...new Set(data.map(d => d.date.split('T')[0]))].slice(-20);
+            const incomes = dates.map(date => {
+                return data.filter(d => d.date.startsWith(date) && d.type === 'INCOME')
+                           .reduce((sum, d) => sum + Number(d.amount), 0);
+            });
+            const expenses = dates.map(date => {
+                return data.filter(d => d.date.startsWith(date) && d.type === 'EXPENSE')
+                           .reduce((sum, d) => sum + Number(d.amount), 0);
+            });
+
+            if (myChart) myChart.destroy();
+
+            myChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: dates,
+                    datasets: [
+                        { label: 'Pemasukan', data: incomes, backgroundColor: '#10b981' },
+                        { label: 'Pengeluaran', data: expenses, backgroundColor: '#ef4444' }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { labels: { color: '#fff' } } },
+                    scales: {
+                        x: { ticks: { color: '#94a3b8' }, grid: { color: '#1f2937' } },
+                        y: { ticks: { color: '#94a3b8' }, grid: { color: '#1f2937' } }
+                    }
+                }
+            });
+        }
+
+        // CSV Upload & Upsert Handler (Anti-Overlap)
+        document.getElementById('csvFileInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            Papa.parse(file, {
+                header: true,
+                skipEmptyLines: true,
+                complete: async function(results) {
+                    const cleanRows = results.data.map(row => ({
+                        id: row.ID,
+                        date: row.Date,
+                        title: row.Title || null,
+                        category: row.Category || 'Uncategorized',
+                        account: row.Account || 'Default',
+                        amount: parseFloat((row.Amount || '0').replace(/,/g, '')),
+                        currency: row.Currency || 'IDR',
+                        type: row.Type,
+                        description: row.Description || null
+                    })).filter(r => r.id && !isNaN(r.amount));
+
+                    const { error } = await supabase
+                        .from('transactions')
+                        .upsert(cleanRows, { onConflict: 'id' });
+
+                    if (error) {
+                        alert('Gagal sinkronisasi: ' + error.message);
+                    } else {
+                        alert('Berhasil mengimpor/memperbarui ' + cleanRows.length + ' transaksi!');
+                        loadDashboardData();
+                    }
+                }
+            });
+        });
+
+        // Jalankan pengecekan sesi saat load
+        checkUserSession();
+    </script>
+</body>
+</html>
