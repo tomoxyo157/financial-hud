@@ -12,6 +12,8 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
     <!-- Supabase JS Client -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -31,20 +33,21 @@
         }
     </script>
     <style>
-        /* Custom scrollbar for HUD style */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #0b0f19; }
         ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
     </style>
 </head>
-<body class="bg-hudBg text-slate-100 min-h-screen p-4 md:p-8 font-sans antialiased selection:bg-cyan-500 selection:text-black">
+<body class="bg-hudBg text-slate-100 min-h-screen px-4 py-6 md:px-8 md:py-8 font-sans antialiased selection:bg-cyan-500 selection:text-black">
 
     <!-- LOGIN SCREEN -->
-    <div id="loginScreen" class="flex items-center justify-center min-h-[80vh]">
-        <div class="bg-hudCard border border-hudBorder p-8 rounded-2xl w-full max-w-md shadow-2xl">
-            <h2 class="text-2xl font-black text-white mb-2 text-center">⚡ FINANCIAL HUD PRO</h2>
-            <p class="text-xs text-slate-400 text-center mb-6">Silakan login untuk mengakses Analytics & Risk Engine</p>
+    <div id="loginScreen" class="flex items-center justify-center min-h-[85vh]">
+        <div class="bg-hudCard border border-hudBorder p-6 md:p-8 rounded-2xl w-full max-w-md shadow-2xl">
+            <h2 class="text-2xl font-black text-white mb-2 text-center flex items-center justify-center gap-2">
+                <span>⚡ FINANCIAL HUD</span>
+            </h2>
+            <p class="text-xs text-slate-400 text-center mb-6">Login untuk mengakses Analytics & Risk Engine</p>
             
             <form id="loginForm" class="space-y-4">
                 <div>
@@ -56,7 +59,7 @@
                     <input type="password" id="passwordInput" required class="w-full bg-hudBg border border-hudBorder rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-cyan-500" placeholder="••••••••">
                 </div>
                 <button type="submit" class="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-semibold py-2.5 rounded-lg transition shadow-lg shadow-cyan-900/40 text-sm">
-                    Masuk ke Dashboard Pro
+                    Masuk ke Dashboard
                 </button>
             </form>
             <p id="loginError" class="text-xs text-neonRed text-center mt-4 hidden"></p>
@@ -64,20 +67,20 @@
     </div>
 
     <!-- DASHBOARD SCREEN -->
-    <div id="dashboardScreen" class="hidden">
+    <div id="dashboardScreen" class="hidden max-w-7xl mx-auto space-y-6">
         <!-- HEADER BAR -->
-        <header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4 border-b border-hudBorder pb-4">
+        <header class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b border-hudBorder pb-5">
             <div>
                 <h1 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
                     <span>⚡ FINANCIAL HUD PRO</span>
-                    <span class="text-[10px] bg-cyan-950 border border-cyan-500/30 text-cyan-400 px-2 py-0.5 rounded-full font-mono">v3.0 Expert Engine</span>
+                    <span class="text-[10px] bg-cyan-950 border border-cyan-500/30 text-cyan-400 px-2 py-0.5 rounded-full font-mono">v3.5 Responsive</span>
                 </h1>
                 <p class="text-xs text-slate-400">Single Source of Truth & Emergency Buffer Analytics</p>
             </div>
 
-            <div class="flex items-center gap-3 flex-wrap">
+            <div class="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
                 <!-- Filter Periode -->
-                <div class="flex items-center gap-2 bg-hudCard border border-hudBorder px-3 py-1.5 rounded-lg">
+                <div class="flex-1 sm:flex-none flex items-center justify-between gap-2 bg-hudCard border border-hudBorder px-3 py-2 rounded-xl">
                     <span class="text-xs text-slate-400">📅 Periode:</span>
                     <select id="periodFilter" class="bg-transparent text-xs text-cyan-400 font-semibold focus:outline-none cursor-pointer">
                         <option value="all" class="bg-hudCard text-white">All-Time</option>
@@ -88,166 +91,201 @@
                 </div>
 
                 <!-- Preview Transactions Button -->
-                <button id="btnOpenTxModal" class="bg-hudCard hover:bg-slate-800 border border-hudBorder text-slate-200 px-3.5 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-2">
-                    <span>📋 Lihat Transaksi</span>
+                <button id="btnOpenTxModal" class="bg-hudCard hover:bg-slate-800 border border-hudBorder text-slate-200 px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-2">
+                    <i data-feather="list" class="w-3.5 h-3.5 text-cyan-400"></i>
+                    <span>Preview Transaksi</span>
                 </button>
 
                 <!-- CSV Import -->
-                <label class="cursor-pointer bg-cyan-600 hover:bg-cyan-500 text-white px-3.5 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-2 shadow-lg shadow-cyan-900/40">
-                    <span>📤 Import CSV</span>
+                <label class="cursor-pointer bg-cyan-600 hover:bg-cyan-500 text-white px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-2 shadow-lg shadow-cyan-900/40">
+                    <i data-feather="upload" class="w-3.5 h-3.5"></i>
+                    <span>Import CSV</span>
                     <input type="file" id="csvFileInput" accept=".csv" class="hidden" />
                 </label>
 
                 <!-- Logout -->
-                <button id="btnLogout" class="bg-red-950/60 hover:bg-red-900 border border-red-500/30 text-red-400 px-3 py-2 rounded-lg text-xs font-semibold transition">
-                    Keluar
+                <button id="btnLogout" class="bg-red-950/60 hover:bg-red-900 border border-red-500/30 text-red-400 px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
+                    <i data-feather="log-out" class="w-3.5 h-3.5"></i>
+                    <span>Keluar</span>
                 </button>
             </div>
         </header>
 
-        <!-- KPI Cards Grid (7 Key Metrics) -->
-        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 mb-6">
-            <div class="bg-hudCard border border-hudBorder p-3.5 rounded-xl">
-                <p class="text-[11px] text-slate-400 mb-1">Total Transaksi</p>
+        <!-- KPI CARDS GRID -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3.5">
+            <!-- Total Tx -->
+            <div class="bg-hudCard border border-hudBorder p-4 rounded-2xl relative group">
+                <div class="flex justify-between items-center mb-1">
+                    <p class="text-[11px] text-slate-400">Total Transaksi</p>
+                    <button class="info-btn text-slate-500 hover:text-cyan-400 transition" data-info="total_tx"><i data-feather="info" class="w-3.5 h-3.5"></i></button>
+                </div>
                 <h2 class="text-lg font-black text-white" id="kpiTotalTx">0</h2>
             </div>
-            <div class="bg-hudCard border border-hudBorder p-3.5 rounded-xl">
-                <p class="text-[11px] text-slate-400 mb-1">Total Pemasukan</p>
+            <!-- Income -->
+            <div class="bg-hudCard border border-hudBorder p-4 rounded-2xl relative group">
+                <div class="flex justify-between items-center mb-1">
+                    <p class="text-[11px] text-slate-400">Total Pemasukan</p>
+                    <button class="info-btn text-slate-500 hover:text-cyan-400 transition" data-info="income"><i data-feather="info" class="w-3.5 h-3.5"></i></button>
+                </div>
                 <h2 class="text-lg font-black text-neonGreen" id="kpiIncome">Rp 0</h2>
             </div>
-            <div class="bg-hudCard border border-hudBorder p-3.5 rounded-xl">
-                <p class="text-[11px] text-slate-400 mb-1">Total Pengeluaran</p>
+            <!-- Expense -->
+            <div class="bg-hudCard border border-hudBorder p-4 rounded-2xl relative group">
+                <div class="flex justify-between items-center mb-1">
+                    <p class="text-[11px] text-slate-400">Total Pengeluaran</p>
+                    <button class="info-btn text-slate-500 hover:text-cyan-400 transition" data-info="expense"><i data-feather="info" class="w-3.5 h-3.5"></i></button>
+                </div>
                 <h2 class="text-lg font-black text-neonRed" id="kpiExpense">Rp 0</h2>
             </div>
-            <div class="bg-hudCard border border-hudBorder p-3.5 rounded-xl">
-                <p class="text-[11px] text-slate-400 mb-1">Net Cashflow</p>
+            <!-- Net Cashflow -->
+            <div class="bg-hudCard border border-hudBorder p-4 rounded-2xl relative group">
+                <div class="flex justify-between items-center mb-1">
+                    <p class="text-[11px] text-slate-400">Net Cashflow</p>
+                    <button class="info-btn text-slate-500 hover:text-cyan-400 transition" data-info="net_cashflow"><i data-feather="info" class="w-3.5 h-3.5"></i></button>
+                </div>
                 <h2 class="text-lg font-black text-neonCyan" id="kpiNet">Rp 0</h2>
             </div>
-            <div class="bg-hudCard border border-hudBorder p-3.5 rounded-xl">
-                <p class="text-[11px] text-slate-400 mb-1">Cashflow Ratio (>25%)</p>
+            <!-- Cashflow Ratio -->
+            <div class="bg-hudCard border border-hudBorder p-4 rounded-2xl relative group">
+                <div class="flex justify-between items-center mb-1">
+                    <p class="text-[11px] text-slate-400">Cashflow Ratio</p>
+                    <button class="info-btn text-slate-500 hover:text-cyan-400 transition" data-info="cashflow_ratio"><i data-feather="info" class="w-3.5 h-3.5"></i></button>
+                </div>
                 <div class="flex items-center gap-1.5">
                     <h2 class="text-lg font-black" id="kpiRatio">0%</h2>
-                    <span id="ratioBadge" class="text-[9px] px-1 py-0.5 rounded font-bold uppercase"></span>
+                    <span id="ratioBadge" class="text-[9px] px-1.5 py-0.5 rounded font-bold uppercase"></span>
                 </div>
             </div>
-            <div class="bg-hudCard border border-hudBorder p-3.5 rounded-xl">
-                <p class="text-[11px] text-slate-400 mb-1">Aset / Total Balance</p>
+            <!-- Balance -->
+            <div class="bg-hudCard border border-hudBorder p-4 rounded-2xl relative group">
+                <div class="flex justify-between items-center mb-1">
+                    <p class="text-[11px] text-slate-400">Total Balance</p>
+                    <button class="info-btn text-slate-500 hover:text-cyan-400 transition" data-info="balance"><i data-feather="info" class="w-3.5 h-3.5"></i></button>
+                </div>
                 <h2 class="text-lg font-black text-purple-400" id="kpiBalance">Rp 0</h2>
             </div>
-            <!-- NEW DOMINO METRIC: FINANCIAL RUNWAY -->
-            <div class="bg-hudCard border border-hudBorder p-3.5 rounded-xl">
-                <p class="text-[11px] text-slate-400 mb-1">Runway (Buffer)</p>
+            <!-- Runway -->
+            <div class="bg-hudCard border border-hudBorder p-4 rounded-2xl relative group">
+                <div class="flex justify-between items-center mb-1">
+                    <p class="text-[11px] text-slate-400">Runway Buffer</p>
+                    <button class="info-btn text-slate-500 hover:text-cyan-400 transition" data-info="runway"><i data-feather="info" class="w-3.5 h-3.5"></i></button>
+                </div>
                 <div class="flex items-center gap-1.5">
                     <h2 class="text-lg font-black" id="kpiRunway">0 Bln</h2>
-                    <span id="runwayBadge" class="text-[9px] px-1 py-0.5 rounded font-bold uppercase"></span>
+                    <span id="runwayBadge" class="text-[9px] px-1.5 py-0.5 rounded font-bold uppercase"></span>
                 </div>
             </div>
         </div>
 
-        <!-- CHARTS GRID (4 Charts: 2x2) -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-            <!-- Chart 1: Cashflow Graph -->
-            <div class="bg-hudCard border border-hudBorder p-5 rounded-xl">
-                <div class="flex justify-between items-center mb-3">
+        <!-- CHARTS GRID (2x2 Desktop, 1 Col Mobile) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Chart 1 -->
+            <div class="bg-hudCard border border-hudBorder p-5 rounded-2xl">
+                <div class="flex justify-between items-center mb-4">
                     <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">CASHFLOW GRAPH</h3>
-                    <span class="text-[10px] text-slate-500">Income vs Outcome vs Net</span>
+                    <button class="info-btn text-slate-500 hover:text-cyan-400 transition" data-info="chart_cashflow"><i data-feather="info" class="w-4 h-4"></i></button>
                 </div>
-                <div class="h-60">
+                <div class="h-64 sm:h-72">
                     <canvas id="cashflowChart"></canvas>
                 </div>
             </div>
 
-            <!-- Chart 2: Savings / Balance Trend -->
-            <div class="bg-hudCard border border-hudBorder p-5 rounded-xl">
-                <div class="flex justify-between items-center mb-3">
+            <!-- Chart 2 -->
+            <div class="bg-hudCard border border-hudBorder p-5 rounded-2xl">
+                <div class="flex justify-between items-center mb-4">
                     <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">SAVINGS / BALANCE TREND</h3>
-                    <span class="text-[10px] text-slate-500">Cumulative & Linear Trendline</span>
+                    <button class="info-btn text-slate-500 hover:text-cyan-400 transition" data-info="chart_balance"><i data-feather="info" class="w-4 h-4"></i></button>
                 </div>
-                <div class="h-60">
+                <div class="h-64 sm:h-72">
                     <canvas id="balanceChart"></canvas>
                 </div>
             </div>
 
-            <!-- Chart 3: Cashflow Ratio (%) -->
-            <div class="bg-hudCard border border-hudBorder p-5 rounded-xl">
-                <div class="flex justify-between items-center mb-3">
+            <!-- Chart 3 -->
+            <div class="bg-hudCard border border-hudBorder p-5 rounded-2xl">
+                <div class="flex justify-between items-center mb-4">
                     <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">CASHFLOW RATIO (%)</h3>
-                    <span class="text-[10px] text-slate-500">Benchmark Target: >25%</span>
+                    <button class="info-btn text-slate-500 hover:text-cyan-400 transition" data-info="chart_ratio"><i data-feather="info" class="w-4 h-4"></i></button>
                 </div>
-                <div class="h-60">
+                <div class="h-64 sm:h-72">
                     <canvas id="ratioChart"></canvas>
                 </div>
             </div>
 
-            <!-- Chart 4: Category Expense Breakdown (Doughnut Chart) -->
-            <div class="bg-hudCard border border-hudBorder p-5 rounded-xl">
-                <div class="flex justify-between items-center mb-3">
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">EXPENSE BY CATEGORY</h3>
-                    <span class="text-[10px] text-slate-500">Needs vs Wants Distribution</span>
+            <!-- Chart 4 -->
+            <div class="bg-hudCard border border-hudBorder p-5 rounded-2xl">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">EXPENSE BY CATEGORY (%)</h3>
+                    <button class="info-btn text-slate-500 hover:text-cyan-400 transition" data-info="chart_category"><i data-feather="info" class="w-4 h-4"></i></button>
                 </div>
-                <div class="h-60 flex items-center justify-center">
+                <div class="h-64 sm:h-72 flex items-center justify-center">
                     <canvas id="categoryChart"></canvas>
                 </div>
             </div>
         </div>
 
-        <!-- REKAPITULASI PERIODIK & ANALISIS RISIKO TABLE -->
-        <div class="bg-hudCard border border-hudBorder p-6 rounded-xl mb-8 overflow-x-auto">
-            <div class="flex justify-between items-center mb-4">
+        <!-- REKAPITULASI PERIODIK TABLE -->
+        <div class="bg-hudCard border border-hudBorder p-5 md:p-6 rounded-2xl">
+            <div class="flex justify-between items-start mb-4 gap-2">
                 <div>
-                    <h3 class="text-sm font-bold text-white uppercase tracking-wider">Rekapitulasi Periodik & Analisis Skenario Risk Engine</h3>
-                    <p class="text-xs text-slate-400">Statistik Keuangan: Rata-rata (AVG), Deviasi (DEV), Ekstremum (MAX/MIN), dan Proyeksi Skenario</p>
+                    <h3 class="text-sm font-bold text-white uppercase tracking-wider">Rekapitulasi Periodik & Risk Engine</h3>
+                    <p class="text-xs text-slate-400">Statistik Keuangan & Proyeksi Skenario Keuangan</p>
                 </div>
+                <button class="info-btn text-slate-500 hover:text-cyan-400 transition" data-info="rekap_table"><i data-feather="info" class="w-4 h-4"></i></button>
             </div>
 
-            <table class="w-full text-xs text-left border-collapse">
-                <thead>
-                    <tr class="border-b border-hudBorder text-slate-400 bg-hudBg/50">
-                        <th class="p-3">METRIK / INDIKATOR</th>
-                        <th class="p-3 text-right">INCOME</th>
-                        <th class="p-3 text-right">OUTCOME</th>
-                        <th class="p-3 text-right">CASHFLOW</th>
-                        <th class="p-3 text-right">BALANCE</th>
-                        <th class="p-3 text-right">HARIAN (OUT)</th>
-                        <th class="p-3 text-right">BULANAN (OUT)</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-hudBorder/50 font-mono" id="rekapTableBody">
-                    <!-- Populated dynamically -->
-                </tbody>
-            </table>
+            <div class="overflow-x-auto rounded-xl border border-hudBorder">
+                <table class="w-full text-xs text-left border-collapse min-w-[650px]">
+                    <thead>
+                        <tr class="border-b border-hudBorder text-slate-400 bg-hudBg/60 font-mono">
+                            <th class="p-3">METRIK / INDIKATOR</th>
+                            <th class="p-3 text-right">INCOME</th>
+                            <th class="p-3 text-right">OUTCOME</th>
+                            <th class="p-3 text-right">CASHFLOW</th>
+                            <th class="p-3 text-right">BALANCE</th>
+                            <th class="p-3 text-right">HARIAN (OUT)</th>
+                            <th class="p-3 text-right">BULANAN (OUT)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-hudBorder/50 font-mono" id="rekapTableBody">
+                        <!-- Populated dynamically -->
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 
-    <!-- TRANSACTIONS PREVIEW MODAL / SUB-WINDOW (ANIMATED) -->
-    <div id="txModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
-        <div id="txModalContent" class="bg-hudCard border border-hudBorder rounded-2xl w-full max-w-5xl max-h-[85vh] flex flex-col transform scale-95 transition-all duration-300 shadow-2xl overflow-hidden">
+    <!-- PREVIEW TRANSACTIONS MODAL -->
+    <div id="txModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-5 opacity-0 pointer-events-none transition-all duration-300">
+        <div id="txModalContent" class="bg-hudCard border border-hudBorder rounded-2xl w-full max-w-5xl max-h-[90vh] flex flex-col transform scale-95 transition-all duration-300 shadow-2xl overflow-hidden">
             <!-- Modal Header -->
-            <div class="p-4 md:p-5 border-b border-hudBorder flex justify-between items-center bg-hudBg/50">
+            <div class="p-4 sm:p-5 border-b border-hudBorder flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-hudBg/60">
                 <div>
                     <h3 class="text-base font-bold text-white flex items-center gap-2">
-                        <span>📋 Preview Transaksi</span>
-                        <span class="text-xs text-slate-400 font-normal">(Read-Only)</span>
+                        <span>📋 Preview & Kelola Transaksi</span>
                     </h3>
-                    <p class="text-xs text-slate-400">Tekan <kbd class="px-1.5 py-0.5 bg-hudBorder rounded text-slate-200 font-mono text-[10px]">ESC</kbd> atau <kbd class="px-1.5 py-0.5 bg-hudBorder rounded text-slate-200 font-mono text-[10px]">Backspace</kbd> untuk menutup</p>
+                    <p class="text-xs text-slate-400">Klik header untuk menyortir. Tekan <kbd class="px-1.5 py-0.5 bg-hudBorder rounded text-slate-200 font-mono text-[10px]">ESC</kbd> untuk menutup.</p>
                 </div>
-                <div class="flex items-center gap-3">
-                    <input type="text" id="txSearchInput" placeholder="Cari transaksi..." class="bg-hudBg border border-hudBorder rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-500 w-44 md:w-64">
-                    <button id="btnCloseTxModal" class="text-slate-400 hover:text-white text-lg font-bold px-2 py-1">✕</button>
+                <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
+                    <input type="text" id="txSearchInput" placeholder="Cari transaksi..." class="bg-hudBg border border-hudBorder rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-500 w-full sm:w-64">
+                    <button id="btnCloseTxModal" class="text-slate-400 hover:text-white p-1">
+                        <i data-feather="x" class="w-5 h-5"></i>
+                    </button>
                 </div>
             </div>
 
-            <!-- Modal Table Body -->
-            <div class="p-4 overflow-y-auto flex-1">
-                <table class="w-full text-xs text-left border-collapse">
-                    <thead class="sticky top-0 bg-hudCard border-b border-hudBorder text-slate-400">
-                        <tr>
-                            <th class="p-2.5">Tanggal</th>
-                            <th class="p-2.5">Judul / Deskripsi</th>
-                            <th class="p-2.5">Kategori</th>
-                            <th class="p-2.5">Akun</th>
-                            <th class="p-2.5">Tipe</th>
-                            <th class="p-2.5 text-right">Jumlah</th>
+            <!-- Sticky Header Table Area -->
+            <div class="overflow-auto flex-1 p-2 sm:p-4">
+                <table class="w-full text-xs text-left border-collapse min-w-[700px]">
+                    <thead class="sticky top-0 bg-hudCard z-10 border-b border-hudBorder text-slate-300 shadow-md">
+                        <tr class="cursor-pointer select-none">
+                            <th class="p-3 sortable-header" data-sort="date">Tanggal <span id="sort-date">▼</span></th>
+                            <th class="p-3 sortable-header" data-sort="title">Judul / Deskripsi <span id="sort-title"></span></th>
+                            <th class="p-3 sortable-header" data-sort="category">Kategori <span id="sort-category"></span></th>
+                            <th class="p-3 sortable-header" data-sort="account">Akun <span id="sort-account"></span></th>
+                            <th class="p-3 sortable-header" data-sort="type">Tipe <span id="sort-type"></span></th>
+                            <th class="p-3 text-right sortable-header" data-sort="amount">Jumlah <span id="sort-amount"></span></th>
+                            <th class="p-3 text-center">Aksi</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-hudBorder/50 font-mono" id="txTableBody">
@@ -257,9 +295,83 @@
             </div>
 
             <!-- Modal Footer -->
-            <div class="p-3 border-t border-hudBorder bg-hudBg/50 flex justify-between items-center text-xs text-slate-400">
+            <div class="p-3.5 border-t border-hudBorder bg-hudBg/60 flex justify-between items-center text-xs text-slate-400">
                 <span id="txCountLabel">Menampilkan 0 transaksi</span>
-                <button id="btnCloseTxModalFooter" class="bg-hudBorder hover:bg-slate-700 text-white px-4 py-1.5 rounded-lg font-semibold transition">Tutup</button>
+                <button id="btnCloseTxModalFooter" class="bg-hudBorder hover:bg-slate-700 text-white px-4 py-1.5 rounded-xl font-semibold transition">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDIT TRANSACTION MODAL -->
+    <div id="editTxModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
+        <div id="editTxModalContent" class="bg-hudCard border border-hudBorder rounded-2xl w-full max-w-lg p-6 transform scale-95 transition-all duration-300 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center border-b border-hudBorder pb-3">
+                <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                    <i data-feather="edit-2" class="w-4 h-4 text-cyan-400"></i>
+                    <span>Edit Transaksi</span>
+                </h3>
+                <button id="btnCloseEditModal" class="text-slate-400 hover:text-white"><i data-feather="x" class="w-5 h-5"></i></button>
+            </div>
+
+            <form id="editTxForm" class="space-y-3.5 text-xs">
+                <input type="hidden" id="editTxId">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-slate-400 mb-1">Tanggal</label>
+                        <input type="date" id="editTxDate" required class="w-full bg-hudBg border border-hudBorder rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-500">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">Tipe</label>
+                        <select id="editTxType" required class="w-full bg-hudBg border border-hudBorder rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-500">
+                            <option value="INCOME">INCOME</option>
+                            <option value="EXPENSE">EXPENSE</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-slate-400 mb-1">Judul / Deskripsi</label>
+                    <input type="text" id="editTxTitle" required class="w-full bg-hudBg border border-hudBorder rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-500" placeholder="Keterangan transaksi">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-slate-400 mb-1">Kategori</label>
+                        <input list="categoryList" id="editTxCategory" class="w-full bg-hudBg border border-hudBorder rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-500" placeholder="Pilih / Ketik Baru">
+                        <datalist id="categoryList"></datalist>
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">Akun</label>
+                        <input list="accountList" id="editTxAccount" class="w-full bg-hudBg border border-hudBorder rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-500" placeholder="Pilih / Ketik Baru">
+                        <datalist id="accountList"></datalist>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-slate-400 mb-1">Jumlah (Rp)</label>
+                    <input type="number" step="any" id="editTxAmount" required class="w-full bg-hudBg border border-hudBorder rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-cyan-500">
+                </div>
+
+                <div class="flex justify-end gap-2 pt-3 border-t border-hudBorder">
+                    <button type="button" id="btnCancelEdit" class="bg-hudBorder hover:bg-slate-700 text-white px-4 py-2 rounded-xl transition">Batal</button>
+                    <button type="submit" class="bg-cyan-600 hover:bg-cyan-500 text-white font-semibold px-4 py-2 rounded-xl transition shadow-lg shadow-cyan-900/40">Simpan Perubahan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- INFO EXPLANATION MODAL -->
+    <div id="infoModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[70] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
+        <div id="infoModalContent" class="bg-hudCard border border-hudBorder rounded-2xl w-full max-w-md p-6 transform scale-95 transition-all duration-300 shadow-2xl space-y-3">
+            <div class="flex justify-between items-center border-b border-hudBorder pb-2">
+                <h3 class="text-sm font-bold text-cyan-400 flex items-center gap-2" id="infoModalTitle">
+                    <i data-feather="info" class="w-4 h-4"></i> Panduan Pakar Finansial
+                </h3>
+                <button id="btnCloseInfoModal" class="text-slate-400 hover:text-white"><i data-feather="x" class="w-5 h-5"></i></button>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed font-sans" id="infoModalBody"></p>
+            <div class="pt-2 flex justify-end">
+                <button id="btnCloseInfoBtn" class="bg-hudBorder hover:bg-slate-700 text-white px-4 py-1.5 rounded-xl text-xs transition">Paham</button>
             </div>
         </div>
     </div>
@@ -272,7 +384,24 @@
         
         let rawTransactionsData = [];
         let chartInstances = {};
+        let sortConfig = { key: 'date', dir: 'desc' };
 
+        const INFO_DEFINITIONS = {
+            total_tx: "Total Transaksi: Jumlah kuantitas rekaman transaksi finansial yang tersimpan dalam database Anda.",
+            income: "Total Pemasukan: Seluruh arus kas masuk tunai/non-tunai yang diterima dalam rentang periode terpilih.",
+            expense: "Total Pengeluaran: Seluruh biaya dan beban arus kas keluar yang dikonsumsi dalam periode terpilih.",
+            net_cashflow: "Net Cashflow: Selisih murni antara Pemasukan minus Pengeluaran. Angka positif menandakan kondisi surplus.",
+            cashflow_ratio: "Cashflow Ratio: Mengukur efisiensi tabungan (Net Cashflow / Income). Pakar finansial menargetkan rasio >25% untuk pertumbuhan kekayaan yang sehat.",
+            balance: "Total Balance: Saldo kumulatif aset likuid bersih Anda yang mengendap dari seluruh histori transaksi.",
+            runway: "Financial Runway (Buffer): Mengukur berapa bulan Anda dapat bertahan hidup jika seluruh sumber pemasukan berhenti total hari ini (Rumus: Total Saldo / Rata-rata Pengeluaran Bulanan). Idealnya >6 bulan.",
+            chart_cashflow: "Grafik Arus Kas: Membandingkan arus masuk harian (Hijau), keluar (Merah), serta garis tren Net Cashflow (Cyan).",
+            chart_balance: "Grafik Pertumbuhan Saldo: Memvisualisasikan arah pertumbuhan aset kumulatif dilengkapi garis tren regresi linier.",
+            chart_ratio: "Grafik Fluktuasi Rasio: Memantau kedisiplinan tingkat efisiensi tabungan harian Anda terhadap ambang batas target 25%.",
+            chart_category: "Distribusi Pengeluaran: Membedah proporsi persentase alokasi biaya per kategori untuk mendeteksi 'kebocoran halus'. Hover untuk melihat nominal IDR.",
+            rekap_table: "Rekapitulasi Periodik & Risk Engine: Menghitung statistik Rata-rata (AVG), Deviasi (DEV), Ekstremum (MAX/MIN), serta proyeksi skenario terbaik/terburuk untuk manajemen risiko."
+        };
+
+        // DOM Elements
         const loginScreen = document.getElementById('loginScreen');
         const dashboardScreen = document.getElementById('dashboardScreen');
         const loginForm = document.getElementById('loginForm');
@@ -288,13 +417,23 @@
         const btnCloseTxModalFooter = document.getElementById('btnCloseTxModalFooter');
         const txSearchInput = document.getElementById('txSearchInput');
 
+        const editTxModal = document.getElementById('editTxModal');
+        const editTxModalContent = document.getElementById('editTxModalContent');
+        const editTxForm = document.getElementById('editTxForm');
+        const btnCloseEditModal = document.getElementById('btnCloseEditModal');
+        const btnCancelEdit = document.getElementById('btnCancelEdit');
+
+        const infoModal = document.getElementById('infoModal');
+        const infoModalContent = document.getElementById('infoModalContent');
+        const btnCloseInfoModal = document.getElementById('btnCloseInfoModal');
+        const btnCloseInfoBtn = document.getElementById('btnCloseInfoBtn');
+
+        // Init Feather Icons
+        document.addEventListener('DOMContentLoaded', () => feather.replace());
+
         async function checkUserSession() {
             const { data: { session } } = await supabaseClient.auth.getSession();
-            if (session) {
-                showDashboard();
-            } else {
-                showLogin();
-            }
+            if (session) showDashboard(); else showLogin();
         }
 
         function showLogin() {
@@ -311,21 +450,14 @@
         loginForm.addEventListener('submit', async function(e) {
             e.preventDefault();
             loginError.classList.add('hidden');
-
-            const email = document.getElementById('emailInput').value;
-            const password = document.getElementById('passwordInput').value;
-
-            const { data, error } = await supabaseClient.auth.signInWithPassword({
-                email: email,
-                password: password,
+            const { error } = await supabaseClient.auth.signInWithPassword({
+                email: document.getElementById('emailInput').value,
+                password: document.getElementById('passwordInput').value,
             });
-
             if (error) {
                 loginError.innerText = 'Login Gagal: ' + error.message;
                 loginError.classList.remove('hidden');
-            } else {
-                showDashboard();
-            }
+            } else showDashboard();
         });
 
         btnLogout.addEventListener('click', async function() {
@@ -333,85 +465,213 @@
             showLogin();
         });
 
-        // MODAL TOGGLE WITH ANIMATION
-        function openTxModal() {
-            txModal.classList.remove('opacity-0', 'pointer-events-none');
-            txModalContent.classList.remove('scale-95');
-            txModalContent.classList.add('scale-100');
-            renderTxTable(rawTransactionsData);
+        // MODAL TOGGLES
+        function openModal(modalEl, contentEl) {
+            modalEl.classList.remove('opacity-0', 'pointer-events-none');
+            contentEl.classList.remove('scale-95');
+            contentEl.classList.add('scale-100');
         }
 
-        function closeTxModal() {
-            txModalContent.classList.remove('scale-100');
-            txModalContent.classList.add('scale-95');
-            txModal.classList.add('opacity-0', 'pointer-events-none');
+        function closeModal(modalEl, contentEl) {
+            contentEl.classList.remove('scale-100');
+            contentEl.classList.add('scale-95');
+            modalEl.classList.add('opacity-0', 'pointer-events-none');
         }
 
-        btnOpenTxModal.addEventListener('click', openTxModal);
-        btnCloseTxModal.addEventListener('click', closeTxModal);
-        btnCloseTxModalFooter.addEventListener('click', closeTxModal);
+        btnOpenTxModal.addEventListener('click', () => {
+            openModal(txModal, txModalContent);
+            renderTxTable();
+        });
+        btnCloseTxModal.addEventListener('click', () => closeModal(txModal, txModalContent));
+        btnCloseTxModalFooter.addEventListener('click', () => closeModal(txModal, txModalContent));
 
-        // KEYBOARD SHORTCUTS (ESC / Backspace)
-        document.addEventListener('keydown', function(e) {
-            if (txModal.classList.contains('opacity-0')) return; // Modal is closed
+        btnCloseEditModal.addEventListener('click', () => closeModal(editTxModal, editTxModalContent));
+        btnCancelEdit.addEventListener('click', () => closeModal(editTxModal, editTxModalContent));
 
-            if (e.key === 'Escape' || (e.key === 'Backspace' && document.activeElement !== txSearchInput)) {
+        btnCloseInfoModal.addEventListener('click', () => closeModal(infoModal, infoModalContent));
+        btnCloseInfoBtn.addEventListener('click', () => closeModal(infoModal, infoModalContent));
+
+        // Keyboard Shortcuts (ESC & Backspace)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal(txModal, txModalContent);
+                closeModal(editTxModal, editTxModalContent);
+                closeModal(infoModal, infoModalContent);
+            }
+            if (e.key === 'Backspace' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
                 e.preventDefault();
-                closeTxModal();
+                closeModal(txModal, txModalContent);
+                closeModal(editTxModal, editTxModalContent);
+                closeModal(infoModal, infoModalContent);
             }
         });
 
-        txSearchInput.addEventListener('input', function(e) {
-            const query = e.target.value.toLowerCase();
-            const filtered = rawTransactionsData.filter(tx => 
+        // INFO BUTTONS LISTENERS
+        document.addEventListener('click', (e) => {
+            const infoBtn = e.target.closest('.info-btn');
+            if (infoBtn) {
+                const infoKey = infoBtn.getAttribute('data-info');
+                if (INFO_DEFINITIONS[infoKey]) {
+                    document.getElementById('infoModalBody').innerText = INFO_DEFINITIONS[infoKey];
+                    openModal(infoModal, infoModalContent);
+                }
+            }
+        });
+
+        // SORTING HEADER EVENT LISTENERS
+        document.querySelectorAll('.sortable-header').forEach(th => {
+            th.addEventListener('click', () => {
+                const key = th.getAttribute('data-sort');
+                if (sortConfig.key === key) {
+                    sortConfig.dir = sortConfig.dir === 'asc' ? 'desc' : 'asc';
+                } else {
+                    sortConfig.key = key;
+                    sortConfig.dir = 'asc';
+                }
+                updateSortIndicators();
+                renderTxTable();
+            });
+        });
+
+        function updateSortIndicators() {
+            ['date', 'title', 'category', 'account', 'type', 'amount'].forEach(k => {
+                const el = document.getElementById(`sort-${k}`);
+                if (el) {
+                    if (sortConfig.key === k) {
+                        el.innerText = sortConfig.dir === 'asc' ? '▲' : '▼';
+                        el.className = 'text-cyan-400 font-bold ml-1';
+                    } else {
+                        el.innerText = '';
+                    }
+                }
+            });
+        }
+
+        txSearchInput.addEventListener('input', renderTxTable);
+
+        function renderTxTable() {
+            const query = txSearchInput.value.toLowerCase();
+            let filtered = rawTransactionsData.filter(tx => 
                 (tx.title && tx.title.toLowerCase().includes(query)) ||
                 (tx.category && tx.category.toLowerCase().includes(query)) ||
                 (tx.account && tx.account.toLowerCase().includes(query)) ||
                 (tx.type && tx.type.toLowerCase().includes(query)) ||
                 tx.date.includes(query)
             );
-            renderTxTable(filtered);
-        });
 
-        function renderTxTable(txs) {
+            // Apply Sorting
+            filtered.sort((a, b) => {
+                let valA = a[sortConfig.key] || '';
+                let valB = b[sortConfig.key] || '';
+                if (sortConfig.key === 'amount') {
+                    valA = Number(valA); valB = Number(valB);
+                } else if (sortConfig.key === 'date') {
+                    valA = new Date(valA); valB = new Date(valB);
+                } else {
+                    valA = valA.toString().toLowerCase(); valB = valB.toString().toLowerCase();
+                }
+                if (valA < valB) return sortConfig.dir === 'asc' ? -1 : 1;
+                if (valA > valB) return sortConfig.dir === 'asc' ? 1 : -1;
+                return 0;
+            });
+
             const tbody = document.getElementById('txTableBody');
-            document.getElementById('txCountLabel').innerText = `Menampilkan ${txs.length} dari ${rawTransactionsData.length} transaksi`;
+            document.getElementById('txCountLabel').innerText = `Menampilkan ${filtered.length} dari ${rawTransactionsData.length} transaksi`;
 
-            if (!txs.length) {
-                tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-500">Tidak ada data transaksi ditemukan</td></tr>`;
+            if (!filtered.length) {
+                tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-500">Tidak ada transaksi ditemukan</td></tr>`;
                 return;
             }
 
-            tbody.innerHTML = txs.map(tx => {
+            tbody.innerHTML = filtered.map(tx => {
                 const isIncome = tx.type === 'INCOME';
                 const typeClass = isIncome ? 'text-emerald-400 bg-emerald-950/40 border-emerald-800' : 'text-red-400 bg-red-950/40 border-red-800';
                 return `
-                    <tr class="hover:bg-hudBg/40 transition">
-                        <td class="p-2.5 text-slate-300">${tx.date.split('T')[0]}</td>
-                        <td class="p-2.5 font-sans font-semibold text-white">${tx.title || tx.description || '-'}</td>
-                        <td class="p-2.5 text-slate-400">${tx.category || 'Uncategorized'}</td>
-                        <td class="p-2.5 text-slate-400">${tx.account || 'Default'}</td>
-                        <td class="p-2.5">
-                            <span class="text-[10px] px-1.5 py-0.5 rounded border ${typeClass}">${tx.type}</span>
+                    <tr class="hover:bg-hudBg/50 transition border-b border-hudBorder/30">
+                        <td class="p-3 text-slate-300 font-mono">${tx.date.split('T')[0]}</td>
+                        <td class="p-3 font-sans font-semibold text-white">${tx.title || tx.description || '-'}</td>
+                        <td class="p-3 text-slate-400">${tx.category || 'Uncategorized'}</td>
+                        <td class="p-3 text-slate-400">${tx.account || 'Default'}</td>
+                        <td class="p-3">
+                            <span class="text-[10px] px-2 py-0.5 rounded border font-mono ${typeClass}">${tx.type}</span>
                         </td>
-                        <td class="p-2.5 text-right font-bold ${isIncome ? 'text-emerald-400' : 'text-red-400'}">
+                        <td class="p-3 text-right font-bold font-mono ${isIncome ? 'text-emerald-400' : 'text-red-400'}">
                             ${formatIDR(Number(tx.amount))}
+                        </td>
+                        <td class="p-3 text-center">
+                            <div class="flex items-center justify-center gap-2">
+                                <button onclick="openEditModal('${tx.id}')" class="p-1 hover:text-cyan-400 text-slate-400 transition" title="Edit"><i data-feather="edit-2" class="w-3.5 h-3.5"></i></button>
+                                <button onclick="deleteTx('${tx.id}')" class="p-1 hover:text-red-400 text-slate-400 transition" title="Hapus"><i data-feather="trash-2" class="w-3.5 h-3.5"></i></button>
+                            </div>
                         </td>
                     </tr>
                 `;
             }).join('');
+            feather.replace();
         }
 
-        // STATISTICAL HELPERS
-        function calcMean(arr) {
-            if (!arr.length) return 0;
-            return arr.reduce((a, b) => a + b, 0) / arr.length;
-        }
+        // EDIT & DELETE ACTIONS
+        window.openEditModal = function(id) {
+            const tx = rawTransactionsData.find(t => t.id === id);
+            if (!tx) return;
 
+            document.getElementById('editTxId').value = tx.id;
+            document.getElementById('editTxDate').value = tx.date.split('T')[0];
+            document.getElementById('editTxType').value = tx.type;
+            document.getElementById('editTxTitle').value = tx.title || '';
+            document.getElementById('editTxCategory').value = tx.category || '';
+            document.getElementById('editTxAccount').value = tx.account || '';
+            document.getElementById('editTxAmount').value = tx.amount;
+
+            // Populate Category & Account Datalists
+            const categories = [...new Set(rawTransactionsData.map(t => t.category).filter(Boolean))];
+            const accounts = [...new Set(rawTransactionsData.map(t => t.account).filter(Boolean))];
+
+            document.getElementById('categoryList').innerHTML = categories.map(c => `<option value="${c}">`).join('');
+            document.getElementById('accountList').innerHTML = accounts.map(a => `<option value="${a}">`).join('');
+
+            openModal(editTxModal, editTxModalContent);
+        };
+
+        editTxForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const id = document.getElementById('editTxId').value;
+            const updated = {
+                date: document.getElementById('editTxDate').value,
+                type: document.getElementById('editTxType').value,
+                title: document.getElementById('editTxTitle').value,
+                category: document.getElementById('editTxCategory').value || 'Uncategorized',
+                account: document.getElementById('editTxAccount').value || 'Default',
+                amount: parseFloat(document.getElementById('editTxAmount').value)
+            };
+
+            const { error } = await supabaseClient.from('transactions').update(updated).eq('id', id);
+
+            if (error) {
+                alert('Gagal mengupdate transaksi: ' + error.message);
+            } else {
+                closeModal(editTxModal, editTxModalContent);
+                loadDashboardData();
+            }
+        });
+
+        window.deleteTx = async function(id) {
+            if (!confirm('Apakah Anda yakin ingin menghapus transaksi ini?')) return;
+
+            const { error } = await supabaseClient.from('transactions').delete().eq('id', id);
+
+            if (error) {
+                alert('Gagal menghapus transaksi: ' + error.message);
+            } else {
+                loadDashboardData();
+            }
+        };
+
+        // STATISTICAL & DATA PROCESSORS
+        function calcMean(arr) { return arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0; }
         function calcStdDev(arr, mean) {
             if (arr.length <= 1) return 0;
-            const variance = arr.reduce((sq, val) => sq + Math.pow(val - mean, 2), 0) / arr.length;
-            return Math.sqrt(variance);
+            return Math.sqrt(arr.reduce((sq, val) => sq + Math.pow(val - mean, 2), 0) / arr.length);
         }
 
         function getLinearTrend(yValues) {
@@ -419,10 +679,7 @@
             if (n === 0) return [];
             let sumX = 0, sumY = 0, sumXY = 0, sumXX = 0;
             for (let i = 0; i < n; i++) {
-                sumX += i;
-                sumY += yValues[i];
-                sumXY += i * yValues[i];
-                sumXX += i * i;
+                sumX += i; sumY += yValues[i]; sumXY += i * yValues[i]; sumXX += i * i;
             }
             const slope = (n * sumXY - sumX * sumY) / (n * sumXX - sumX * sumX) || 0;
             const intercept = (sumY - slope * sumX) / n || 0;
@@ -431,53 +688,37 @@
 
         function formatIDR(val) {
             const isNegative = val < 0;
-            const formatted = Math.abs(val).toLocaleString('id-ID', { maximumFractionDigits: 0 });
-            return (isNegative ? '-Rp ' : 'Rp ') + formatted;
+            return (isNegative ? '-Rp ' : 'Rp ') + Math.abs(val).toLocaleString('id-ID', { maximumFractionDigits: 0 });
         }
 
         async function loadDashboardData() {
-            const { data, error } = await supabaseClient
-                .from('transactions')
-                .select('*')
-                .order('date', { ascending: true });
-
-            if (error) {
-                console.error('Gagal mengambil data:', error);
-                return;
-            }
-
+            const { data, error } = await supabaseClient.from('transactions').select('*').order('date', { ascending: true });
+            if (error) { console.error('Gagal mengambil data:', error); return; }
             rawTransactionsData = data || [];
             processAndRenderData();
+            if (!txModal.classList.contains('opacity-0')) renderTxTable();
         }
 
         periodFilter.addEventListener('change', processAndRenderData);
 
         function filterDataByPeriod(data, period) {
             if (period === 'all' || !data.length) return data;
-            
             const now = new Date();
             return data.filter(tx => {
                 const txDate = new Date(tx.date);
-                if (period === 'this_month') {
-                    return txDate.getMonth() === now.getMonth() && txDate.getFullYear() === now.getFullYear();
-                } else if (period === 'this_year') {
-                    return txDate.getFullYear() === now.getFullYear();
-                } else if (period === 'last_3_months') {
-                    const threeMonthsAgo = new Date();
-                    threeMonthsAgo.setMonth(now.getMonth() - 3);
-                    return txDate >= threeMonthsAgo;
+                if (period === 'this_month') return txDate.getMonth() === now.getMonth() && txDate.getFullYear() === now.getFullYear();
+                if (period === 'this_year') return txDate.getFullYear() === now.getFullYear();
+                if (period === 'last_3_months') {
+                    const t = new Date(); t.setMonth(now.getMonth() - 3); return txDate >= t;
                 }
                 return true;
             });
         }
 
         function processAndRenderData() {
-            const selectedPeriod = periodFilter.value;
-            const filteredTxs = filterDataByPeriod(rawTransactionsData, selectedPeriod);
+            const filteredTxs = filterDataByPeriod(rawTransactionsData, periodFilter.value);
 
-            let totalIncome = 0;
-            let totalExpense = 0;
-
+            let totalIncome = 0, totalExpense = 0;
             filteredTxs.forEach(tx => {
                 if (tx.type === 'INCOME') totalIncome += Number(tx.amount);
                 if (tx.type === 'EXPENSE') totalExpense += Number(tx.amount);
@@ -486,15 +727,10 @@
             const netCashflow = totalIncome - totalExpense;
             const cashflowRatio = totalIncome > 0 ? (netCashflow / totalIncome) * 100 : 0;
 
-            // Grouping by dates
-            const dateMap = {};
-            let runningBalance = 0;
-
+            const dateMap = {}; let runningBalance = 0;
             filteredTxs.forEach(tx => {
                 const d = tx.date.split('T')[0];
-                if (!dateMap[d]) {
-                    dateMap[d] = { income: 0, expense: 0, cashflow: 0 };
-                }
+                if (!dateMap[d]) dateMap[d] = { income: 0, expense: 0, cashflow: 0 };
                 const amt = Number(tx.amount);
                 if (tx.type === 'INCOME') dateMap[d].income += amt;
                 if (tx.type === 'EXPENSE') dateMap[d].expense += amt;
@@ -502,29 +738,17 @@
             });
 
             const sortedDates = Object.keys(dateMap).sort();
-            const dailyIncomes = [];
-            const dailyExpenses = [];
-            const dailyCashflows = [];
-            const dailyBalances = [];
-            const dailyRatios = [];
+            const dailyIncomes = [], dailyExpenses = [], dailyCashflows = [], dailyBalances = [], dailyRatios = [];
 
             sortedDates.forEach(d => {
-                const inc = dateMap[d].income;
-                const exp = dateMap[d].expense;
-                const cf = dateMap[d].cashflow;
+                const inc = dateMap[d].income, exp = dateMap[d].expense, cf = dateMap[d].cashflow;
                 runningBalance += cf;
-
-                dailyIncomes.push(inc);
-                dailyExpenses.push(exp);
-                dailyCashflows.push(cf);
+                dailyIncomes.push(inc); dailyExpenses.push(exp); dailyCashflows.push(cf);
                 dailyBalances.push(runningBalance);
                 dailyRatios.push(inc > 0 ? (cf / inc) * 100 : (cf < 0 ? -100 : 0));
             });
 
-            // Grouping by Month & Category
-            const monthMap = {};
-            const categoryMap = {};
-
+            const monthMap = {}, categoryMap = {};
             filteredTxs.forEach(tx => {
                 if (tx.type === 'EXPENSE') {
                     const m = tx.date.substring(0, 7);
@@ -536,68 +760,49 @@
 
             const monthlyExpenses = Object.values(monthMap);
             const avgMonthlyExpense = calcMean(monthlyExpenses);
-
-            // Financial Runway Calculation (Emergency Buffer in Months)
             const runwayMonths = avgMonthlyExpense > 0 ? (runningBalance / avgMonthlyExpense) : 0;
 
-            // Update KPI Cards
+            // Update KPI Elements
             document.getElementById('kpiTotalTx').innerText = filteredTxs.length;
             document.getElementById('kpiIncome').innerText = formatIDR(totalIncome);
             document.getElementById('kpiExpense').innerText = formatIDR(totalExpense);
             document.getElementById('kpiNet').innerText = formatIDR(netCashflow);
             document.getElementById('kpiBalance').innerText = formatIDR(runningBalance);
-            
-            // Cashflow Ratio Badge
-            const ratioElem = document.getElementById('kpiRatio');
-            const ratioBadge = document.getElementById('ratioBadge');
+
+            const ratioElem = document.getElementById('kpiRatio'), ratioBadge = document.getElementById('ratioBadge');
             ratioElem.innerText = cashflowRatio.toFixed(1) + '%';
             if (cashflowRatio >= 25) {
                 ratioElem.className = 'text-lg font-black text-neonGreen';
                 ratioBadge.innerText = 'TARGET MET';
-                ratioBadge.className = 'text-[9px] px-1 py-0.5 rounded font-bold uppercase bg-emerald-950 text-emerald-400 border border-emerald-800';
+                ratioBadge.className = 'text-[9px] px-1.5 py-0.5 rounded font-bold uppercase bg-emerald-950 text-emerald-400 border border-emerald-800';
             } else {
                 ratioElem.className = 'text-lg font-black text-neonRed';
                 ratioBadge.innerText = 'LOW';
-                ratioBadge.className = 'text-[9px] px-1 py-0.5 rounded font-bold uppercase bg-red-950 text-red-400 border border-red-800';
+                ratioBadge.className = 'text-[9px] px-1.5 py-0.5 rounded font-bold uppercase bg-red-950 text-red-400 border border-red-800';
             }
 
-            // Runway Badge
-            const runwayElem = document.getElementById('kpiRunway');
-            const runwayBadge = document.getElementById('runwayBadge');
+            const runwayElem = document.getElementById('kpiRunway'), runwayBadge = document.getElementById('runwayBadge');
             runwayElem.innerText = runwayMonths > 0 ? runwayMonths.toFixed(1) + ' Bln' : 'N/A';
             if (runwayMonths >= 6) {
                 runwayElem.className = 'text-lg font-black text-neonGreen';
-                runwayBadge.innerText = 'SAFE (>6M)';
-                runwayBadge.className = 'text-[9px] px-1 py-0.5 rounded font-bold uppercase bg-emerald-950 text-emerald-400 border border-emerald-800';
+                runwayBadge.innerText = 'SAFE';
+                runwayBadge.className = 'text-[9px] px-1.5 py-0.5 rounded font-bold uppercase bg-emerald-950 text-emerald-400 border border-emerald-800';
             } else if (runwayMonths >= 3) {
                 runwayElem.className = 'text-lg font-black text-neonYellow';
-                runwayBadge.innerText = 'WARN (3-6M)';
-                runwayBadge.className = 'text-[9px] px-1 py-0.5 rounded font-bold uppercase bg-amber-950 text-amber-400 border border-amber-800';
+                runwayBadge.innerText = 'WARN';
+                runwayBadge.className = 'text-[9px] px-1.5 py-0.5 rounded font-bold uppercase bg-amber-950 text-amber-400 border border-amber-800';
             } else {
                 runwayElem.className = 'text-lg font-black text-neonRed';
-                runwayBadge.innerText = 'CRITICAL (<3M)';
-                runwayBadge.className = 'text-[9px] px-1 py-0.5 rounded font-bold uppercase bg-red-950 text-red-400 border border-red-800';
+                runwayBadge.innerText = 'RISK';
+                runwayBadge.className = 'text-[9px] px-1.5 py-0.5 rounded font-bold uppercase bg-red-950 text-red-400 border border-red-800';
             }
 
-            // Calculate Rekapitulasi Table
-            renderRekapTable({
-                incomes: dailyIncomes,
-                expenses: dailyExpenses,
-                cashflows: dailyCashflows,
-                balances: dailyBalances,
-                dailyExpenses: dailyExpenses,
-                monthlyExpenses: monthlyExpenses
-            });
-
-            // Render Charts
+            renderRekapTable({ incomes: dailyIncomes, expenses: dailyExpenses, cashflows: dailyCashflows, balances: dailyBalances, dailyExpenses, monthlyExpenses });
             renderCharts(sortedDates.slice(-30), {
-                incomes: dailyIncomes.slice(-30),
-                expenses: dailyExpenses.slice(-30),
-                cashflows: dailyCashflows.slice(-30),
-                balances: dailyBalances.slice(-30),
-                ratios: dailyRatios.slice(-30),
-                categoryMap: categoryMap
+                incomes: dailyIncomes.slice(-30), expenses: dailyExpenses.slice(-30), cashflows: dailyCashflows.slice(-30),
+                balances: dailyBalances.slice(-30), ratios: dailyRatios.slice(-30), categoryMap, totalExpense
             });
+            feather.replace();
         }
 
         function renderRekapTable(metrics) {
@@ -611,19 +816,15 @@
             ];
 
             const stats = categories.map(cat => {
-                const arr = cat.data;
-                const avg = calcMean(arr);
-                const dev = calcStdDev(arr, avg);
-                const max = arr.length ? Math.max(...arr) : 0;
-                const min = arr.length ? Math.min(...arr) : 0;
+                const arr = cat.data, avg = calcMean(arr), dev = calcStdDev(arr, avg);
                 return {
-                    avg, dev, max, min,
-                    bestScenario: cat.name === 'Outcome' || cat.name === 'Harian' || cat.name === 'Bulanan' ? avg - dev : avg + dev,
-                    badScenario: cat.name === 'Outcome' || cat.name === 'Harian' || cat.name === 'Bulanan' ? avg + dev : avg - dev
+                    avg, dev, max: arr.length ? Math.max(...arr) : 0, min: arr.length ? Math.min(...arr) : 0,
+                    bestScenario: ['Outcome', 'Harian', 'Bulanan'].includes(cat.name) ? avg - dev : avg + dev,
+                    badScenario: ['Outcome', 'Harian', 'Bulanan'].includes(cat.name) ? avg + dev : avg - dev
                 };
             });
 
-            const rowsHtml = `
+            document.getElementById('rekapTableBody').innerHTML = `
                 <tr>
                     <td class="p-3 font-bold text-white">AVG (Rata-Rata)</td>
                     <td class="p-3 text-right text-emerald-400">${formatIDR(stats[0].avg)}</td>
@@ -660,34 +861,40 @@
                     <td class="p-3 text-right">${formatIDR(stats[4].min)}</td>
                     <td class="p-3 text-right">${formatIDR(stats[5].min)}</td>
                 </tr>
-                <tr class="border-t border-hudBorder bg-emerald-950/20">
-                    <td class="p-3 font-bold text-emerald-400">AVG x DEV (Best Scenario)</td>
-                    <td class="p-3 text-right font-bold text-emerald-400">${formatIDR(stats[0].bestScenario)}</td>
-                    <td class="p-3 text-right font-bold text-emerald-400">${formatIDR(stats[1].bestScenario)}</td>
-                    <td class="p-3 text-right font-bold text-emerald-400">${formatIDR(stats[2].bestScenario)}</td>
-                    <td class="p-3 text-right font-bold text-emerald-400">${formatIDR(stats[3].bestScenario)}</td>
-                    <td class="p-3 text-right font-bold text-emerald-400">${formatIDR(stats[4].bestScenario)}</td>
-                    <td class="p-3 text-right font-bold text-emerald-400">${formatIDR(stats[5].bestScenario)}</td>
+                <tr class="border-t border-hudBorder bg-emerald-950/20 font-bold text-emerald-400">
+                    <td class="p-3">AVG x DEV (Best Scenario)</td>
+                    <td class="p-3 text-right">${formatIDR(stats[0].bestScenario)}</td>
+                    <td class="p-3 text-right">${formatIDR(stats[1].bestScenario)}</td>
+                    <td class="p-3 text-right">${formatIDR(stats[2].bestScenario)}</td>
+                    <td class="p-3 text-right">${formatIDR(stats[3].bestScenario)}</td>
+                    <td class="p-3 text-right">${formatIDR(stats[4].bestScenario)}</td>
+                    <td class="p-3 text-right">${formatIDR(stats[5].bestScenario)}</td>
                 </tr>
-                <tr class="bg-red-950/20">
-                    <td class="p-3 font-bold text-red-400">AVG x DEV (Bad Scenario)</td>
-                    <td class="p-3 text-right font-bold text-red-400">${formatIDR(stats[0].badScenario)}</td>
-                    <td class="p-3 text-right font-bold text-red-400">${formatIDR(stats[1].badScenario)}</td>
-                    <td class="p-3 text-right font-bold text-red-400">${formatIDR(stats[2].badScenario)}</td>
-                    <td class="p-3 text-right font-bold text-red-400">${formatIDR(stats[3].badScenario)}</td>
-                    <td class="p-3 text-right font-bold text-red-400">${formatIDR(stats[4].badScenario)}</td>
-                    <td class="p-3 text-right font-bold text-red-400">${formatIDR(stats[5].badScenario)}</td>
+                <tr class="bg-red-950/20 font-bold text-red-400">
+                    <td class="p-3">AVG x DEV (Bad Scenario)</td>
+                    <td class="p-3 text-right">${formatIDR(stats[0].badScenario)}</td>
+                    <td class="p-3 text-right">${formatIDR(stats[1].badScenario)}</td>
+                    <td class="p-3 text-right">${formatIDR(stats[2].badScenario)}</td>
+                    <td class="p-3 text-right">${formatIDR(stats[3].badScenario)}</td>
+                    <td class="p-3 text-right">${formatIDR(stats[4].badScenario)}</td>
+                    <td class="p-3 text-right">${formatIDR(stats[5].badScenario)}</td>
                 </tr>
             `;
-
-            document.getElementById('rekapTableBody').innerHTML = rowsHtml;
         }
 
         function renderCharts(labels, series) {
-            // Chart 1: Cashflow Graph (Bar + Line)
+            const chartOptions = {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { labels: { color: '#94a3b8', font: { size: 10 } } } },
+                scales: {
+                    x: { ticks: { color: '#64748b', font: { size: 9 } }, grid: { color: '#1f2937' } },
+                    y: { ticks: { color: '#64748b', font: { size: 9 } }, grid: { color: '#1f2937' } }
+                }
+            };
+
+            // Chart 1: Cashflow Graph
             if (chartInstances.cashflow) chartInstances.cashflow.destroy();
-            const ctx1 = document.getElementById('cashflowChart').getContext('2d');
-            chartInstances.cashflow = new Chart(ctx1, {
+            chartInstances.cashflow = new Chart(document.getElementById('cashflowChart').getContext('2d'), {
                 type: 'bar',
                 data: {
                     labels: labels,
@@ -697,122 +904,105 @@
                         { label: 'Net Cashflow', data: series.cashflows, type: 'line', borderColor: '#06b6d4', borderWidth: 2, fill: false }
                     ]
                 },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { labels: { color: '#94a3b8', font: { size: 10 } } } },
-                    scales: {
-                        x: { ticks: { color: '#64748b', font: { size: 9 } }, grid: { color: '#1f2937' } },
-                        y: { ticks: { color: '#64748b', font: { size: 9 } }, grid: { color: '#1f2937' } }
-                    }
-                }
+                options: chartOptions
             });
 
             // Chart 2: Balance Trend
             if (chartInstances.balance) chartInstances.balance.destroy();
-            const ctx2 = document.getElementById('balanceChart').getContext('2d');
-            const trendline = getLinearTrend(series.balances);
-
-            chartInstances.balance = new Chart(ctx2, {
+            chartInstances.balance = new Chart(document.getElementById('balanceChart').getContext('2d'), {
                 type: 'line',
                 data: {
                     labels: labels,
                     datasets: [
                         { label: 'Balance', data: series.balances, borderColor: '#c084fc', backgroundColor: 'rgba(192, 132, 252, 0.1)', fill: true },
-                        { label: 'Trend (Linear)', data: trendline, borderColor: '#06b6d4', borderDash: [4, 4], pointRadius: 0, borderWidth: 1.5 }
+                        { label: 'Trend (Linear)', data: getLinearTrend(series.balances), borderColor: '#06b6d4', borderDash: [4, 4], pointRadius: 0, borderWidth: 1.5 }
                     ]
                 },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { labels: { color: '#94a3b8', font: { size: 10 } } } },
-                    scales: {
-                        x: { ticks: { color: '#64748b', font: { size: 9 } }, grid: { color: '#1f2937' } },
-                        y: { ticks: { color: '#64748b', font: { size: 9 } }, grid: { color: '#1f2937' } }
-                    }
-                }
+                options: chartOptions
             });
 
-            // Chart 3: Cashflow Ratio (%)
+            // Chart 3: Cashflow Ratio
             if (chartInstances.ratio) chartInstances.ratio.destroy();
-            const ctx3 = document.getElementById('ratioChart').getContext('2d');
-            const targetLine = new Array(labels.length).fill(25);
-            chartInstances.ratio = new Chart(ctx3, {
+            chartInstances.ratio = new Chart(document.getElementById('ratioChart').getContext('2d'), {
                 type: 'line',
                 data: {
                     labels: labels,
                     datasets: [
                         { label: 'Ratio (%)', data: series.ratios, borderColor: '#10b981', backgroundColor: 'rgba(16, 185, 129, 0.1)', fill: true, tension: 0.2 },
-                        { label: 'Target (>25%)', data: targetLine, borderColor: '#f59e0b', borderDash: [5, 5], borderWidth: 1.5, pointRadius: 0 }
+                        { label: 'Target (>25%)', data: new Array(labels.length).fill(25), borderColor: '#f59e0b', borderDash: [5, 5], borderWidth: 1.5, pointRadius: 0 }
                     ]
                 },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { labels: { color: '#94a3b8', font: { size: 10 } } } },
-                    scales: {
-                        x: { ticks: { color: '#64748b', font: { size: 9 } }, grid: { color: '#1f2937' } },
-                        y: { ticks: { color: '#64748b', font: { size: 9 } }, grid: { color: '#1f2937' } }
-                    }
-                }
+                options: chartOptions
             });
 
-            // Chart 4: Category Expense Breakdown (Doughnut)
+            // Chart 4: Expense by Category (%)
             if (chartInstances.category) chartInstances.category.destroy();
-            const ctx4 = document.getElementById('categoryChart').getContext('2d');
             const catLabels = Object.keys(series.categoryMap);
             const catValues = Object.values(series.categoryMap);
             const palette = ['#ef4444', '#f59e0b', '#06b6d4', '#8b5cf6', '#ec4899', '#10b981', '#6366f1', '#64748b'];
 
-            chartInstances.category = new Chart(ctx4, {
+            chartInstances.category = new Chart(document.getElementById('categoryChart').getContext('2d'), {
                 type: 'doughnut',
                 data: {
                     labels: catLabels.length ? catLabels : ['Belum Ada Data'],
                     datasets: [{
                         data: catValues.length ? catValues : [1],
                         backgroundColor: catValues.length ? palette.slice(0, catLabels.length) : ['#1f2937'],
-                        borderWidth: 2,
-                        borderColor: '#111827'
+                        borderWidth: 2, borderColor: '#111827'
                     }]
                 },
                 options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
+                    responsive: true, maintainAspectRatio: false,
                     plugins: {
-                        legend: { position: 'right', labels: { color: '#94a3b8', font: { size: 9 }, boxWidth: 12 } }
+                        legend: {
+                            position: 'right',
+                            labels: {
+                                color: '#94a3b8', font: { size: 9 }, boxWidth: 12,
+                                generateLabels: function(chart) {
+                                    const data = chart.data;
+                                    if (!data.labels.length || data.labels[0] === 'Belum Ada Data') return [];
+                                    const total = series.totalExpense || 1;
+                                    return data.labels.map((label, i) => {
+                                        const val = data.datasets[0].data[i] || 0;
+                                        const pct = ((val / total) * 100).toFixed(1);
+                                        return {
+                                            text: `${label} (${pct}%)`,
+                                            fillStyle: data.datasets[0].backgroundColor[i],
+                                            hidden: false, index: i
+                                        };
+                                    });
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const val = context.raw || 0;
+                                    return `${context.label}: ${formatIDR(val)}`;
+                                }
+                            }
+                        }
                     }
                 }
             });
         }
 
         document.getElementById('csvFileInput').addEventListener('change', function(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-
+            const file = e.target.files[0]; if (!file) return;
             Papa.parse(file, {
-                header: true,
-                skipEmptyLines: true,
+                header: true, skipEmptyLines: true,
                 complete: async function(results) {
                     const cleanRows = results.data.map(row => ({
-                        id: row.ID,
-                        date: row.Date,
-                        title: row.Title || null,
-                        category: row.Category || 'Uncategorized',
-                        account: row.Account || 'Default',
-                        amount: parseFloat((row.Amount || '0').replace(/,/g, '')),
-                        currency: row.Currency || 'IDR',
-                        type: row.Type,
-                        description: row.Description || null
+                        id: row.ID, date: row.Date, title: row.Title || null,
+                        category: row.Category || 'Uncategorized', account: row.Account || 'Default',
+                        amount: parseFloat((row.Amount || '0').replace(/,/g, '')), currency: row.Currency || 'IDR',
+                        type: row.Type, description: row.Description || null
                     })).filter(r => r.id && !isNaN(r.amount));
 
-                    const { error } = await supabaseClient
-                        .from('transactions')
-                        .upsert(cleanRows, { onConflict: 'id' });
-
-                    if (error) {
-                        alert('Gagal sinkronisasi: ' + error.message);
-                    } else {
-                        alert('Berhasil mengimpor/memperbarui ' + cleanRows.length + ' transaksi!');
+                    const { error } = await supabaseClient.from('transactions').upsert(cleanRows, { onConflict: 'id' });
+                    if (error) alert('Gagal sinkronisasi: ' + error.message);
+                    else {
+                        alert(`Berhasil mengimpor/memperbarui ${cleanRows.length} transaksi!`);
                         loadDashboardData();
                     }
                 }
