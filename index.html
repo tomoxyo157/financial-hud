@@ -3,17 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Financial HUD Pro - Expert Analytics & Risk Engine</title>
-    <!-- Tailwind CSS -->
+    <title>Financial HUD Pro - Analytics & Risk Engine</title>
+
+    <!-- Favicon & PWA App Icons -->
+    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/tomoxyo157/financial-hud/5d008a9d9792b9d9378dd5af7bb3fd29cda1d316/icon-pc.png">
+    <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/tomoxyo157/financial-hud/5d008a9d9792b9d9378dd5af7bb3fd29cda1d316/icon-mobile.jpg">
+    <link rel="manifest" id="pwa-manifest">
+    <meta name="theme-color" content="#0b0f19">
+
+    <!-- Third-Party Libraries (CDN) -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- PapaParse (CSV Reader) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
-    <!-- Supabase JS Client -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <!-- Feather Icons -->
     <script src="https://unpkg.com/feather-icons"></script>
+
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -73,7 +77,7 @@
             <div>
                 <h1 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
                     <span>⚡ FINANCIAL HUD PRO</span>
-                    <span class="text-[10px] bg-cyan-950 border border-cyan-500/30 text-cyan-400 px-2 py-0.5 rounded-full font-mono">v3.5 Responsive</span>
+                    <span class="text-[10px] bg-cyan-950 border border-cyan-500/30 text-cyan-400 px-2 py-0.5 rounded-full font-mono">v3.6 Optimized</span>
                 </h1>
                 <p class="text-xs text-slate-400">Single Source of Truth & Emergency Buffer Analytics</p>
             </div>
@@ -113,7 +117,6 @@
 
         <!-- KPI CARDS GRID -->
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3.5">
-            <!-- Total Tx -->
             <div class="bg-hudCard border border-hudBorder p-4 rounded-2xl relative group">
                 <div class="flex justify-between items-center mb-1">
                     <p class="text-[11px] text-slate-400">Total Transaksi</p>
@@ -121,7 +124,7 @@
                 </div>
                 <h2 class="text-lg font-black text-white" id="kpiTotalTx">0</h2>
             </div>
-            <!-- Income -->
+
             <div class="bg-hudCard border border-hudBorder p-4 rounded-2xl relative group">
                 <div class="flex justify-between items-center mb-1">
                     <p class="text-[11px] text-slate-400">Total Pemasukan</p>
@@ -129,7 +132,7 @@
                 </div>
                 <h2 class="text-lg font-black text-neonGreen" id="kpiIncome">Rp 0</h2>
             </div>
-            <!-- Expense -->
+
             <div class="bg-hudCard border border-hudBorder p-4 rounded-2xl relative group">
                 <div class="flex justify-between items-center mb-1">
                     <p class="text-[11px] text-slate-400">Total Pengeluaran</p>
@@ -137,7 +140,7 @@
                 </div>
                 <h2 class="text-lg font-black text-neonRed" id="kpiExpense">Rp 0</h2>
             </div>
-            <!-- Net Cashflow -->
+
             <div class="bg-hudCard border border-hudBorder p-4 rounded-2xl relative group">
                 <div class="flex justify-between items-center mb-1">
                     <p class="text-[11px] text-slate-400">Net Cashflow</p>
@@ -145,7 +148,7 @@
                 </div>
                 <h2 class="text-lg font-black text-neonCyan" id="kpiNet">Rp 0</h2>
             </div>
-            <!-- Cashflow Ratio -->
+
             <div class="bg-hudCard border border-hudBorder p-4 rounded-2xl relative group">
                 <div class="flex justify-between items-center mb-1">
                     <p class="text-[11px] text-slate-400">Cashflow Ratio</p>
@@ -156,7 +159,7 @@
                     <span id="ratioBadge" class="text-[9px] px-1.5 py-0.5 rounded font-bold uppercase"></span>
                 </div>
             </div>
-            <!-- Balance -->
+
             <div class="bg-hudCard border border-hudBorder p-4 rounded-2xl relative group">
                 <div class="flex justify-between items-center mb-1">
                     <p class="text-[11px] text-slate-400">Total Balance</p>
@@ -164,7 +167,7 @@
                 </div>
                 <h2 class="text-lg font-black text-purple-400" id="kpiBalance">Rp 0</h2>
             </div>
-            <!-- Runway -->
+
             <div class="bg-hudCard border border-hudBorder p-4 rounded-2xl relative group">
                 <div class="flex justify-between items-center mb-1">
                     <p class="text-[11px] text-slate-400">Runway Buffer</p>
@@ -179,48 +182,36 @@
 
         <!-- CHARTS GRID (2x2 Desktop, 1 Col Mobile) -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <!-- Chart 1 -->
             <div class="bg-hudCard border border-hudBorder p-5 rounded-2xl">
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">CASHFLOW GRAPH</h3>
                     <button class="info-btn text-slate-500 hover:text-cyan-400 transition" data-info="chart_cashflow"><i data-feather="info" class="w-4 h-4"></i></button>
                 </div>
-                <div class="h-64 sm:h-72">
-                    <canvas id="cashflowChart"></canvas>
-                </div>
+                <div class="h-64 sm:h-72"><canvas id="cashflowChart"></canvas></div>
             </div>
 
-            <!-- Chart 2 -->
             <div class="bg-hudCard border border-hudBorder p-5 rounded-2xl">
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">SAVINGS / BALANCE TREND</h3>
                     <button class="info-btn text-slate-500 hover:text-cyan-400 transition" data-info="chart_balance"><i data-feather="info" class="w-4 h-4"></i></button>
                 </div>
-                <div class="h-64 sm:h-72">
-                    <canvas id="balanceChart"></canvas>
-                </div>
+                <div class="h-64 sm:h-72"><canvas id="balanceChart"></canvas></div>
             </div>
 
-            <!-- Chart 3 -->
             <div class="bg-hudCard border border-hudBorder p-5 rounded-2xl">
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">CASHFLOW RATIO (%)</h3>
                     <button class="info-btn text-slate-500 hover:text-cyan-400 transition" data-info="chart_ratio"><i data-feather="info" class="w-4 h-4"></i></button>
                 </div>
-                <div class="h-64 sm:h-72">
-                    <canvas id="ratioChart"></canvas>
-                </div>
+                <div class="h-64 sm:h-72"><canvas id="ratioChart"></canvas></div>
             </div>
 
-            <!-- Chart 4 -->
             <div class="bg-hudCard border border-hudBorder p-5 rounded-2xl">
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">EXPENSE BY CATEGORY (%)</h3>
                     <button class="info-btn text-slate-500 hover:text-cyan-400 transition" data-info="chart_category"><i data-feather="info" class="w-4 h-4"></i></button>
                 </div>
-                <div class="h-64 sm:h-72 flex items-center justify-center">
-                    <canvas id="categoryChart"></canvas>
-                </div>
+                <div class="h-64 sm:h-72 flex items-center justify-center"><canvas id="categoryChart"></canvas></div>
             </div>
         </div>
 
@@ -247,9 +238,7 @@
                             <th class="p-3 text-right">BULANAN (OUT)</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-hudBorder/50 font-mono" id="rekapTableBody">
-                        <!-- Populated dynamically -->
-                    </tbody>
+                    <tbody class="divide-y divide-hudBorder/50 font-mono" id="rekapTableBody"></tbody>
                 </table>
             </div>
         </div>
@@ -258,7 +247,6 @@
     <!-- PREVIEW TRANSACTIONS MODAL -->
     <div id="txModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-5 opacity-0 pointer-events-none transition-all duration-300">
         <div id="txModalContent" class="bg-hudCard border border-hudBorder rounded-2xl w-full max-w-5xl max-h-[90vh] flex flex-col transform scale-95 transition-all duration-300 shadow-2xl overflow-hidden">
-            <!-- Modal Header -->
             <div class="p-4 sm:p-5 border-b border-hudBorder flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-hudBg/60">
                 <div>
                     <h3 class="text-base font-bold text-white flex items-center gap-2">
@@ -268,13 +256,10 @@
                 </div>
                 <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
                     <input type="text" id="txSearchInput" placeholder="Cari transaksi..." class="bg-hudBg border border-hudBorder rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-500 w-full sm:w-64">
-                    <button id="btnCloseTxModal" class="text-slate-400 hover:text-white p-1">
-                        <i data-feather="x" class="w-5 h-5"></i>
-                    </button>
+                    <button id="btnCloseTxModal" class="text-slate-400 hover:text-white p-1"><i data-feather="x" class="w-5 h-5"></i></button>
                 </div>
             </div>
 
-            <!-- Sticky Header Table Area -->
             <div class="overflow-auto flex-1 p-2 sm:p-4">
                 <table class="w-full text-xs text-left border-collapse min-w-[700px]">
                     <thead class="sticky top-0 bg-hudCard z-10 border-b border-hudBorder text-slate-300 shadow-md">
@@ -288,13 +273,10 @@
                             <th class="p-3 text-center">Aksi</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-hudBorder/50 font-mono" id="txTableBody">
-                        <!-- Populated dynamically -->
-                    </tbody>
+                    <tbody class="divide-y divide-hudBorder/50 font-mono" id="txTableBody"></tbody>
                 </table>
             </div>
 
-            <!-- Modal Footer -->
             <div class="p-3.5 border-t border-hudBorder bg-hudBg/60 flex justify-between items-center text-xs text-slate-400">
                 <span id="txCountLabel">Menampilkan 0 transaksi</span>
                 <button id="btnCloseTxModalFooter" class="bg-hudBorder hover:bg-slate-700 text-white px-4 py-1.5 rounded-xl font-semibold transition">Tutup</button>
@@ -364,7 +346,7 @@
     <div id="infoModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[70] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
         <div id="infoModalContent" class="bg-hudCard border border-hudBorder rounded-2xl w-full max-w-md p-6 transform scale-95 transition-all duration-300 shadow-2xl space-y-3">
             <div class="flex justify-between items-center border-b border-hudBorder pb-2">
-                <h3 class="text-sm font-bold text-cyan-400 flex items-center gap-2" id="infoModalTitle">
+                <h3 class="text-sm font-bold text-cyan-400 flex items-center gap-2">
                     <i data-feather="info" class="w-4 h-4"></i> Panduan Pakar Finansial
                 </h3>
                 <button id="btnCloseInfoModal" class="text-slate-400 hover:text-white"><i data-feather="x" class="w-5 h-5"></i></button>
@@ -377,11 +359,40 @@
     </div>
 
     <script>
+        // 1. INLINE PWA MANIFEST GENERATOR
+        (function initPWA() {
+            const manifest = {
+                name: "Financial HUD Pro",
+                short_name: "FinHUD",
+                description: "Single Source of Truth & Emergency Buffer Analytics",
+                start_url: "./index.html",
+                display: "standalone",
+                background_color: "#0b0f19",
+                theme_color: "#0b0f19",
+                icons: [
+                    {
+                        src: "https://raw.githubusercontent.com/tomoxyo157/financial-hud/5d008a9d9792b9d9378dd5af7bb3fd29cda1d316/icon-pc.png",
+                        sizes: "192x192",
+                        type: "image/png",
+                        purpose: "any maskable"
+                    },
+                    {
+                        src: "https://raw.githubusercontent.com/tomoxyo157/financial-hud/5d008a9d9792b9d9378dd5af7bb3fd29cda1d316/icon-mobile.jpg",
+                        sizes: "512x512",
+                        type: "image/jpeg",
+                        purpose: "any maskable"
+                    }
+                ]
+            };
+            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+            document.getElementById('pwa-manifest').setAttribute('href', URL.createObjectURL(blob));
+        })();
+
+        // 2. SUPABASE & APP CONFIG
         const SUPABASE_URL = 'https://movcjscdntwckaslnumn.supabase.co';
         const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1vdmNqc2NkbnR3Y2thc2xudW1uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUwNDU3ODUsImV4cCI6MjEwMDYyMTc4NX0.rGYGREApohqwSaArGr4DtZXeuUJ0OUE7QeOyNjpswv8';
-        
         const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-        
+
         let rawTransactionsData = [];
         let chartInstances = {};
         let sortConfig = { key: 'date', dir: 'desc' };
@@ -409,26 +420,10 @@
         const btnLogout = document.getElementById('btnLogout');
         const periodFilter = document.getElementById('periodFilter');
 
-        // Modal Elements
-        const txModal = document.getElementById('txModal');
-        const txModalContent = document.getElementById('txModalContent');
-        const btnOpenTxModal = document.getElementById('btnOpenTxModal');
-        const btnCloseTxModal = document.getElementById('btnCloseTxModal');
-        const btnCloseTxModalFooter = document.getElementById('btnCloseTxModalFooter');
-        const txSearchInput = document.getElementById('txSearchInput');
+        const txModal = document.getElementById('txModal'), txModalContent = document.getElementById('txModalContent');
+        const editTxModal = document.getElementById('editTxModal'), editTxModalContent = document.getElementById('editTxModalContent');
+        const infoModal = document.getElementById('infoModal'), infoModalContent = document.getElementById('infoModalContent');
 
-        const editTxModal = document.getElementById('editTxModal');
-        const editTxModalContent = document.getElementById('editTxModalContent');
-        const editTxForm = document.getElementById('editTxForm');
-        const btnCloseEditModal = document.getElementById('btnCloseEditModal');
-        const btnCancelEdit = document.getElementById('btnCancelEdit');
-
-        const infoModal = document.getElementById('infoModal');
-        const infoModalContent = document.getElementById('infoModalContent');
-        const btnCloseInfoModal = document.getElementById('btnCloseInfoModal');
-        const btnCloseInfoBtn = document.getElementById('btnCloseInfoBtn');
-
-        // Init Feather Icons
         document.addEventListener('DOMContentLoaded', () => feather.replace());
 
         async function checkUserSession() {
@@ -436,16 +431,8 @@
             if (session) showDashboard(); else showLogin();
         }
 
-        function showLogin() {
-            loginScreen.classList.remove('hidden');
-            dashboardScreen.classList.add('hidden');
-        }
-
-        function showDashboard() {
-            loginScreen.classList.add('hidden');
-            dashboardScreen.classList.remove('hidden');
-            loadDashboardData();
-        }
+        function showLogin() { loginScreen.classList.remove('hidden'); dashboardScreen.classList.add('hidden'); }
+        function showDashboard() { loginScreen.classList.add('hidden'); dashboardScreen.classList.remove('hidden'); loadDashboardData(); }
 
         loginForm.addEventListener('submit', async function(e) {
             e.preventDefault();
@@ -454,59 +441,43 @@
                 email: document.getElementById('emailInput').value,
                 password: document.getElementById('passwordInput').value,
             });
-            if (error) {
-                loginError.innerText = 'Login Gagal: ' + error.message;
-                loginError.classList.remove('hidden');
-            } else showDashboard();
+            if (error) { loginError.innerText = 'Login Gagal: ' + error.message; loginError.classList.remove('hidden'); }
+            else showDashboard();
         });
 
-        btnLogout.addEventListener('click', async function() {
-            await supabaseClient.auth.signOut();
-            showLogin();
-        });
+        btnLogout.addEventListener('click', async function() { await supabaseClient.auth.signOut(); showLogin(); });
 
-        // MODAL TOGGLES
+        // MODAL HELPERS
         function openModal(modalEl, contentEl) {
             modalEl.classList.remove('opacity-0', 'pointer-events-none');
-            contentEl.classList.remove('scale-95');
-            contentEl.classList.add('scale-100');
+            contentEl.classList.remove('scale-95'); contentEl.classList.add('scale-100');
         }
 
         function closeModal(modalEl, contentEl) {
-            contentEl.classList.remove('scale-100');
-            contentEl.classList.add('scale-95');
+            contentEl.classList.remove('scale-100'); contentEl.classList.add('scale-95');
             modalEl.classList.add('opacity-0', 'pointer-events-none');
         }
 
-        btnOpenTxModal.addEventListener('click', () => {
-            openModal(txModal, txModalContent);
-            renderTxTable();
-        });
-        btnCloseTxModal.addEventListener('click', () => closeModal(txModal, txModalContent));
-        btnCloseTxModalFooter.addEventListener('click', () => closeModal(txModal, txModalContent));
+        document.getElementById('btnOpenTxModal').addEventListener('click', () => { openModal(txModal, txModalContent); renderTxTable(); });
+        document.getElementById('btnCloseTxModal').addEventListener('click', () => closeModal(txModal, txModalContent));
+        document.getElementById('btnCloseTxModalFooter').addEventListener('click', () => closeModal(txModal, txModalContent));
 
-        btnCloseEditModal.addEventListener('click', () => closeModal(editTxModal, editTxModalContent));
-        btnCancelEdit.addEventListener('click', () => closeModal(editTxModal, editTxModalContent));
+        document.getElementById('btnCloseEditModal').addEventListener('click', () => closeModal(editTxModal, editTxModalContent));
+        document.getElementById('btnCancelEdit').addEventListener('click', () => closeModal(editTxModal, editTxModalContent));
 
-        btnCloseInfoModal.addEventListener('click', () => closeModal(infoModal, infoModalContent));
-        btnCloseInfoBtn.addEventListener('click', () => closeModal(infoModal, infoModalContent));
+        document.getElementById('btnCloseInfoModal').addEventListener('click', () => closeModal(infoModal, infoModalContent));
+        document.getElementById('btnCloseInfoBtn').addEventListener('click', () => closeModal(infoModal, infoModalContent));
 
-        // Keyboard Shortcuts (ESC & Backspace)
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
-                closeModal(txModal, txModalContent);
-                closeModal(editTxModal, editTxModalContent);
-                closeModal(infoModal, infoModalContent);
+                closeModal(txModal, txModalContent); closeModal(editTxModal, editTxModalContent); closeModal(infoModal, infoModalContent);
             }
             if (e.key === 'Backspace' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
                 e.preventDefault();
-                closeModal(txModal, txModalContent);
-                closeModal(editTxModal, editTxModalContent);
-                closeModal(infoModal, infoModalContent);
+                closeModal(txModal, txModalContent); closeModal(editTxModal, editTxModalContent); closeModal(infoModal, infoModalContent);
             }
         });
 
-        // INFO BUTTONS LISTENERS
         document.addEventListener('click', (e) => {
             const infoBtn = e.target.closest('.info-btn');
             if (infoBtn) {
@@ -518,16 +489,11 @@
             }
         });
 
-        // SORTING HEADER EVENT LISTENERS
         document.querySelectorAll('.sortable-header').forEach(th => {
             th.addEventListener('click', () => {
                 const key = th.getAttribute('data-sort');
-                if (sortConfig.key === key) {
-                    sortConfig.dir = sortConfig.dir === 'asc' ? 'desc' : 'asc';
-                } else {
-                    sortConfig.key = key;
-                    sortConfig.dir = 'asc';
-                }
+                sortConfig.dir = (sortConfig.key === key && sortConfig.dir === 'asc') ? 'desc' : 'asc';
+                sortConfig.key = key;
                 updateSortIndicators();
                 renderTxTable();
             });
@@ -536,21 +502,14 @@
         function updateSortIndicators() {
             ['date', 'title', 'category', 'account', 'type', 'amount'].forEach(k => {
                 const el = document.getElementById(`sort-${k}`);
-                if (el) {
-                    if (sortConfig.key === k) {
-                        el.innerText = sortConfig.dir === 'asc' ? '▲' : '▼';
-                        el.className = 'text-cyan-400 font-bold ml-1';
-                    } else {
-                        el.innerText = '';
-                    }
-                }
+                if (el) el.innerText = (sortConfig.key === k) ? (sortConfig.dir === 'asc' ? '▲' : '▼') : '';
             });
         }
 
-        txSearchInput.addEventListener('input', renderTxTable);
+        document.getElementById('txSearchInput').addEventListener('input', renderTxTable);
 
         function renderTxTable() {
-            const query = txSearchInput.value.toLowerCase();
+            const query = document.getElementById('txSearchInput').value.toLowerCase();
             let filtered = rawTransactionsData.filter(tx => 
                 (tx.title && tx.title.toLowerCase().includes(query)) ||
                 (tx.category && tx.category.toLowerCase().includes(query)) ||
@@ -559,20 +518,12 @@
                 tx.date.includes(query)
             );
 
-            // Apply Sorting
             filtered.sort((a, b) => {
-                let valA = a[sortConfig.key] || '';
-                let valB = b[sortConfig.key] || '';
-                if (sortConfig.key === 'amount') {
-                    valA = Number(valA); valB = Number(valB);
-                } else if (sortConfig.key === 'date') {
-                    valA = new Date(valA); valB = new Date(valB);
-                } else {
-                    valA = valA.toString().toLowerCase(); valB = valB.toString().toLowerCase();
-                }
-                if (valA < valB) return sortConfig.dir === 'asc' ? -1 : 1;
-                if (valA > valB) return sortConfig.dir === 'asc' ? 1 : -1;
-                return 0;
+                let valA = a[sortConfig.key] || '', valB = b[sortConfig.key] || '';
+                if (sortConfig.key === 'amount') { valA = Number(valA); valB = Number(valB); }
+                else if (sortConfig.key === 'date') { valA = new Date(valA); valB = new Date(valB); }
+                else { valA = valA.toString().toLowerCase(); valB = valB.toString().toLowerCase(); }
+                return sortConfig.dir === 'asc' ? (valA < valB ? -1 : 1) : (valA > valB ? -1 : 1);
             });
 
             const tbody = document.getElementById('txTableBody');
@@ -592,12 +543,8 @@
                         <td class="p-3 font-sans font-semibold text-white">${tx.title || tx.description || '-'}</td>
                         <td class="p-3 text-slate-400">${tx.category || 'Uncategorized'}</td>
                         <td class="p-3 text-slate-400">${tx.account || 'Default'}</td>
-                        <td class="p-3">
-                            <span class="text-[10px] px-2 py-0.5 rounded border font-mono ${typeClass}">${tx.type}</span>
-                        </td>
-                        <td class="p-3 text-right font-bold font-mono ${isIncome ? 'text-emerald-400' : 'text-red-400'}">
-                            ${formatIDR(Number(tx.amount))}
-                        </td>
+                        <td class="p-3"><span class="text-[10px] px-2 py-0.5 rounded border font-mono ${typeClass}">${tx.type}</span></td>
+                        <td class="p-3 text-right font-bold font-mono ${isIncome ? 'text-emerald-400' : 'text-red-400'}">${formatIDR(Number(tx.amount))}</td>
                         <td class="p-3 text-center">
                             <div class="flex items-center justify-center gap-2">
                                 <button onclick="openEditModal('${tx.id}')" class="p-1 hover:text-cyan-400 text-slate-400 transition" title="Edit"><i data-feather="edit-2" class="w-3.5 h-3.5"></i></button>
@@ -610,7 +557,6 @@
             feather.replace();
         }
 
-        // EDIT & DELETE ACTIONS
         window.openEditModal = function(id) {
             const tx = rawTransactionsData.find(t => t.id === id);
             if (!tx) return;
@@ -623,17 +569,13 @@
             document.getElementById('editTxAccount').value = tx.account || '';
             document.getElementById('editTxAmount').value = tx.amount;
 
-            // Populate Category & Account Datalists
-            const categories = [...new Set(rawTransactionsData.map(t => t.category).filter(Boolean))];
-            const accounts = [...new Set(rawTransactionsData.map(t => t.account).filter(Boolean))];
-
-            document.getElementById('categoryList').innerHTML = categories.map(c => `<option value="${c}">`).join('');
-            document.getElementById('accountList').innerHTML = accounts.map(a => `<option value="${a}">`).join('');
+            document.getElementById('categoryList').innerHTML = [...new Set(rawTransactionsData.map(t => t.category).filter(Boolean))].map(c => `<option value="${c}">`).join('');
+            document.getElementById('accountList').innerHTML = [...new Set(rawTransactionsData.map(t => t.account).filter(Boolean))].map(a => `<option value="${a}">`).join('');
 
             openModal(editTxModal, editTxModalContent);
         };
 
-        editTxForm.addEventListener('submit', async function(e) {
+        document.getElementById('editTxForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             const id = document.getElementById('editTxId').value;
             const updated = {
@@ -646,54 +588,38 @@
             };
 
             const { error } = await supabaseClient.from('transactions').update(updated).eq('id', id);
-
-            if (error) {
-                alert('Gagal mengupdate transaksi: ' + error.message);
-            } else {
-                closeModal(editTxModal, editTxModalContent);
-                loadDashboardData();
-            }
+            if (error) alert('Gagal mengupdate: ' + error.message);
+            else { closeModal(editTxModal, editTxModalContent); loadDashboardData(); }
         });
 
         window.deleteTx = async function(id) {
-            if (!confirm('Apakah Anda yakin ingin menghapus transaksi ini?')) return;
-
+            if (!confirm('Hapus transaksi ini?')) return;
             const { error } = await supabaseClient.from('transactions').delete().eq('id', id);
-
-            if (error) {
-                alert('Gagal menghapus transaksi: ' + error.message);
-            } else {
-                loadDashboardData();
-            }
+            if (error) alert('Gagal menghapus: ' + error.message);
+            else loadDashboardData();
         };
 
-        // STATISTICAL & DATA PROCESSORS
         function calcMean(arr) { return arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0; }
         function calcStdDev(arr, mean) {
-            if (arr.length <= 1) return 0;
-            return Math.sqrt(arr.reduce((sq, val) => sq + Math.pow(val - mean, 2), 0) / arr.length);
+            return arr.length <= 1 ? 0 : Math.sqrt(arr.reduce((sq, val) => sq + Math.pow(val - mean, 2), 0) / arr.length);
         }
 
         function getLinearTrend(yValues) {
-            const n = yValues.length;
-            if (n === 0) return [];
+            const n = yValues.length; if (!n) return [];
             let sumX = 0, sumY = 0, sumXY = 0, sumXX = 0;
-            for (let i = 0; i < n; i++) {
-                sumX += i; sumY += yValues[i]; sumXY += i * yValues[i]; sumXX += i * i;
-            }
+            for (let i = 0; i < n; i++) { sumX += i; sumY += yValues[i]; sumXY += i * yValues[i]; sumXX += i * i; }
             const slope = (n * sumXY - sumX * sumY) / (n * sumXX - sumX * sumX) || 0;
             const intercept = (sumY - slope * sumX) / n || 0;
             return yValues.map((_, i) => slope * i + intercept);
         }
 
         function formatIDR(val) {
-            const isNegative = val < 0;
-            return (isNegative ? '-Rp ' : 'Rp ') + Math.abs(val).toLocaleString('id-ID', { maximumFractionDigits: 0 });
+            return (val < 0 ? '-Rp ' : 'Rp ') + Math.abs(val).toLocaleString('id-ID', { maximumFractionDigits: 0 });
         }
 
         async function loadDashboardData() {
             const { data, error } = await supabaseClient.from('transactions').select('*').order('date', { ascending: true });
-            if (error) { console.error('Gagal mengambil data:', error); return; }
+            if (error) return console.error('Gagal mengambil data:', error);
             rawTransactionsData = data || [];
             processAndRenderData();
             if (!txModal.classList.contains('opacity-0')) renderTxTable();
@@ -705,20 +631,18 @@
             if (period === 'all' || !data.length) return data;
             const now = new Date();
             return data.filter(tx => {
-                const txDate = new Date(tx.date);
-                if (period === 'this_month') return txDate.getMonth() === now.getMonth() && txDate.getFullYear() === now.getFullYear();
-                if (period === 'this_year') return txDate.getFullYear() === now.getFullYear();
-                if (period === 'last_3_months') {
-                    const t = new Date(); t.setMonth(now.getMonth() - 3); return txDate >= t;
-                }
+                const d = new Date(tx.date);
+                if (period === 'this_month') return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+                if (period === 'this_year') return d.getFullYear() === now.getFullYear();
+                if (period === 'last_3_months') { const t = new Date(); t.setMonth(now.getMonth() - 3); return d >= t; }
                 return true;
             });
         }
 
         function processAndRenderData() {
             const filteredTxs = filterDataByPeriod(rawTransactionsData, periodFilter.value);
-
             let totalIncome = 0, totalExpense = 0;
+
             filteredTxs.forEach(tx => {
                 if (tx.type === 'INCOME') totalIncome += Number(tx.amount);
                 if (tx.type === 'EXPENSE') totalExpense += Number(tx.amount);
@@ -751,8 +675,7 @@
             const monthMap = {}, categoryMap = {};
             filteredTxs.forEach(tx => {
                 if (tx.type === 'EXPENSE') {
-                    const m = tx.date.substring(0, 7);
-                    const cat = tx.category || 'Uncategorized';
+                    const m = tx.date.substring(0, 7), cat = tx.category || 'Uncategorized';
                     monthMap[m] = (monthMap[m] || 0) + Number(tx.amount);
                     categoryMap[cat] = (categoryMap[cat] || 0) + Number(tx.amount);
                 }
@@ -762,7 +685,6 @@
             const avgMonthlyExpense = calcMean(monthlyExpenses);
             const runwayMonths = avgMonthlyExpense > 0 ? (runningBalance / avgMonthlyExpense) : 0;
 
-            // Update KPI Elements
             document.getElementById('kpiTotalTx').innerText = filteredTxs.length;
             document.getElementById('kpiIncome').innerText = formatIDR(totalIncome);
             document.getElementById('kpiExpense').innerText = formatIDR(totalExpense);
@@ -807,12 +729,9 @@
 
         function renderRekapTable(metrics) {
             const categories = [
-                { name: 'Income', data: metrics.incomes },
-                { name: 'Outcome', data: metrics.expenses },
-                { name: 'Cashflow', data: metrics.cashflows },
-                { name: 'Balance', data: metrics.balances },
-                { name: 'Harian', data: metrics.dailyExpenses },
-                { name: 'Bulanan', data: metrics.monthlyExpenses }
+                { name: 'Income', data: metrics.incomes }, { name: 'Outcome', data: metrics.expenses },
+                { name: 'Cashflow', data: metrics.cashflows }, { name: 'Balance', data: metrics.balances },
+                { name: 'Harian', data: metrics.dailyExpenses }, { name: 'Bulanan', data: metrics.monthlyExpenses }
             ];
 
             const stats = categories.map(cat => {
@@ -892,7 +811,6 @@
                 }
             };
 
-            // Chart 1: Cashflow Graph
             if (chartInstances.cashflow) chartInstances.cashflow.destroy();
             chartInstances.cashflow = new Chart(document.getElementById('cashflowChart').getContext('2d'), {
                 type: 'bar',
@@ -907,7 +825,6 @@
                 options: chartOptions
             });
 
-            // Chart 2: Balance Trend
             if (chartInstances.balance) chartInstances.balance.destroy();
             chartInstances.balance = new Chart(document.getElementById('balanceChart').getContext('2d'), {
                 type: 'line',
@@ -921,7 +838,6 @@
                 options: chartOptions
             });
 
-            // Chart 3: Cashflow Ratio
             if (chartInstances.ratio) chartInstances.ratio.destroy();
             chartInstances.ratio = new Chart(document.getElementById('ratioChart').getContext('2d'), {
                 type: 'line',
@@ -935,10 +851,8 @@
                 options: chartOptions
             });
 
-            // Chart 4: Expense by Category (%)
             if (chartInstances.category) chartInstances.category.destroy();
-            const catLabels = Object.keys(series.categoryMap);
-            const catValues = Object.values(series.categoryMap);
+            const catLabels = Object.keys(series.categoryMap), catValues = Object.values(series.categoryMap);
             const palette = ['#ef4444', '#f59e0b', '#06b6d4', '#8b5cf6', '#ec4899', '#10b981', '#6366f1', '#64748b'];
 
             chartInstances.category = new Chart(document.getElementById('categoryChart').getContext('2d'), {
@@ -968,6 +882,7 @@
                                         return {
                                             text: `${label} (${pct}%)`,
                                             fillStyle: data.datasets[0].backgroundColor[i],
+                                            fontColor: '#94a3b8',
                                             hidden: false, index: i
                                         };
                                     });
@@ -976,10 +891,7 @@
                         },
                         tooltip: {
                             callbacks: {
-                                label: function(context) {
-                                    const val = context.raw || 0;
-                                    return `${context.label}: ${formatIDR(val)}`;
-                                }
+                                label: function(context) { return `${context.label}: ${formatIDR(context.raw || 0)}`; }
                             }
                         }
                     }
@@ -1001,10 +913,7 @@
 
                     const { error } = await supabaseClient.from('transactions').upsert(cleanRows, { onConflict: 'id' });
                     if (error) alert('Gagal sinkronisasi: ' + error.message);
-                    else {
-                        alert(`Berhasil mengimpor/memperbarui ${cleanRows.length} transaksi!`);
-                        loadDashboardData();
-                    }
+                    else { alert(`Berhasil mengimpor/memperbarui ${cleanRows.length} transaksi!`); loadDashboardData(); }
                 }
             });
         });
