@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Financial HUD Pro - Analytics & Risk Management</title>
+    <title>Financial HUD Pro - Expert Analytics & Risk Engine</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Chart.js -->
@@ -30,8 +30,15 @@
             }
         }
     </script>
+    <style>
+        /* Custom scrollbar for HUD style */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0b0f19; }
+        ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+    </style>
 </head>
-<body class="bg-hudBg text-slate-100 min-h-screen p-4 md:p-8 font-sans">
+<body class="bg-hudBg text-slate-100 min-h-screen p-4 md:p-8 font-sans antialiased selection:bg-cyan-500 selection:text-black">
 
     <!-- LOGIN SCREEN -->
     <div id="loginScreen" class="flex items-center justify-center min-h-[80vh]">
@@ -58,96 +65,140 @@
 
     <!-- DASHBOARD SCREEN -->
     <div id="dashboardScreen" class="hidden">
-        <header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4 border-b border-hudBorder pb-4">
+        <!-- HEADER BAR -->
+        <header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4 border-b border-hudBorder pb-4">
             <div>
                 <h1 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
                     <span>⚡ FINANCIAL HUD PRO</span>
-                    <span class="text-xs bg-cyan-950 border border-cyan-500/30 text-cyan-400 px-2 py-0.5 rounded-full">v2.0 Analytics</span>
+                    <span class="text-[10px] bg-cyan-950 border border-cyan-500/30 text-cyan-400 px-2 py-0.5 rounded-full font-mono">v3.0 Expert Engine</span>
                 </h1>
-                <p class="text-xs text-slate-400">Single Source of Truth & Advanced Balance Analytics</p>
+                <p class="text-xs text-slate-400">Single Source of Truth & Emergency Buffer Analytics</p>
             </div>
+
             <div class="flex items-center gap-3 flex-wrap">
-                <label class="cursor-pointer bg-cyan-600 hover:bg-cyan-500 text-white px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 shadow-lg shadow-cyan-900/40">
-                    <span>📤 Import IvyWallet CSV</span>
+                <!-- Filter Periode -->
+                <div class="flex items-center gap-2 bg-hudCard border border-hudBorder px-3 py-1.5 rounded-lg">
+                    <span class="text-xs text-slate-400">📅 Periode:</span>
+                    <select id="periodFilter" class="bg-transparent text-xs text-cyan-400 font-semibold focus:outline-none cursor-pointer">
+                        <option value="all" class="bg-hudCard text-white">All-Time</option>
+                        <option value="this_month" class="bg-hudCard text-white">Bulan Ini</option>
+                        <option value="last_3_months" class="bg-hudCard text-white">3 Bulan Terakhir</option>
+                        <option value="this_year" class="bg-hudCard text-white">Tahun Ini</option>
+                    </select>
+                </div>
+
+                <!-- Preview Transactions Button -->
+                <button id="btnOpenTxModal" class="bg-hudCard hover:bg-slate-800 border border-hudBorder text-slate-200 px-3.5 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-2">
+                    <span>📋 Lihat Transaksi</span>
+                </button>
+
+                <!-- CSV Import -->
+                <label class="cursor-pointer bg-cyan-600 hover:bg-cyan-500 text-white px-3.5 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-2 shadow-lg shadow-cyan-900/40">
+                    <span>📤 Import CSV</span>
                     <input type="file" id="csvFileInput" accept=".csv" class="hidden" />
                 </label>
-                <button id="btnLogout" class="bg-red-950/60 hover:bg-red-900 border border-red-500/30 text-red-400 px-3 py-2 rounded-lg text-sm font-semibold transition">
-                    Keluar (Logout)
+
+                <!-- Logout -->
+                <button id="btnLogout" class="bg-red-950/60 hover:bg-red-900 border border-red-500/30 text-red-400 px-3 py-2 rounded-lg text-xs font-semibold transition">
+                    Keluar
                 </button>
             </div>
         </header>
 
-        <!-- KPI Cards Grid -->
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
-            <div class="bg-hudCard border border-hudBorder p-4 rounded-xl">
-                <p class="text-xs text-slate-400 mb-1">Total Transaksi</p>
-                <h2 class="text-lg md:text-xl font-black text-white" id="kpiTotalTx">0</h2>
+        <!-- KPI Cards Grid (7 Key Metrics) -->
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 mb-6">
+            <div class="bg-hudCard border border-hudBorder p-3.5 rounded-xl">
+                <p class="text-[11px] text-slate-400 mb-1">Total Transaksi</p>
+                <h2 class="text-lg font-black text-white" id="kpiTotalTx">0</h2>
             </div>
-            <div class="bg-hudCard border border-hudBorder p-4 rounded-xl">
-                <p class="text-xs text-slate-400 mb-1">Total Pemasukan</p>
-                <h2 class="text-lg md:text-xl font-black text-neonGreen" id="kpiIncome">Rp 0</h2>
+            <div class="bg-hudCard border border-hudBorder p-3.5 rounded-xl">
+                <p class="text-[11px] text-slate-400 mb-1">Total Pemasukan</p>
+                <h2 class="text-lg font-black text-neonGreen" id="kpiIncome">Rp 0</h2>
             </div>
-            <div class="bg-hudCard border border-hudBorder p-4 rounded-xl">
-                <p class="text-xs text-slate-400 mb-1">Total Pengeluaran</p>
-                <h2 class="text-lg md:text-xl font-black text-neonRed" id="kpiExpense">Rp 0</h2>
+            <div class="bg-hudCard border border-hudBorder p-3.5 rounded-xl">
+                <p class="text-[11px] text-slate-400 mb-1">Total Pengeluaran</p>
+                <h2 class="text-lg font-black text-neonRed" id="kpiExpense">Rp 0</h2>
             </div>
-            <div class="bg-hudCard border border-hudBorder p-4 rounded-xl">
-                <p class="text-xs text-slate-400 mb-1">Net Cashflow</p>
-                <h2 class="text-lg md:text-xl font-black text-neonCyan" id="kpiNet">Rp 0</h2>
+            <div class="bg-hudCard border border-hudBorder p-3.5 rounded-xl">
+                <p class="text-[11px] text-slate-400 mb-1">Net Cashflow</p>
+                <h2 class="text-lg font-black text-neonCyan" id="kpiNet">Rp 0</h2>
             </div>
-            <div class="bg-hudCard border border-hudBorder p-4 rounded-xl">
-                <p class="text-xs text-slate-400 mb-1">Cashflow Ratio (Target >25%)</p>
-                <div class="flex items-center gap-2">
-                    <h2 class="text-lg md:text-xl font-black" id="kpiRatio">0%</h2>
-                    <span id="ratioBadge" class="text-[10px] px-1.5 py-0.5 rounded font-bold uppercase"></span>
+            <div class="bg-hudCard border border-hudBorder p-3.5 rounded-xl">
+                <p class="text-[11px] text-slate-400 mb-1">Cashflow Ratio (>25%)</p>
+                <div class="flex items-center gap-1.5">
+                    <h2 class="text-lg font-black" id="kpiRatio">0%</h2>
+                    <span id="ratioBadge" class="text-[9px] px-1 py-0.5 rounded font-bold uppercase"></span>
                 </div>
             </div>
-            <div class="bg-hudCard border border-hudBorder p-4 rounded-xl">
-                <p class="text-xs text-slate-400 mb-1">Aset / Total Saldo</p>
-                <h2 class="text-lg md:text-xl font-black text-purple-400" id="kpiBalance">Rp 0</h2>
+            <div class="bg-hudCard border border-hudBorder p-3.5 rounded-xl">
+                <p class="text-[11px] text-slate-400 mb-1">Aset / Total Balance</p>
+                <h2 class="text-lg font-black text-purple-400" id="kpiBalance">Rp 0</h2>
+            </div>
+            <!-- NEW DOMINO METRIC: FINANCIAL RUNWAY -->
+            <div class="bg-hudCard border border-hudBorder p-3.5 rounded-xl">
+                <p class="text-[11px] text-slate-400 mb-1">Runway (Buffer)</p>
+                <div class="flex items-center gap-1.5">
+                    <h2 class="text-lg font-black" id="kpiRunway">0 Bln</h2>
+                    <span id="runwayBadge" class="text-[9px] px-1 py-0.5 rounded font-bold uppercase"></span>
+                </div>
             </div>
         </div>
 
-        <!-- Charts Grid (3 Main Charts) -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        <!-- CHARTS GRID (4 Charts: 2x2) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
             <!-- Chart 1: Cashflow Graph -->
             <div class="bg-hudCard border border-hudBorder p-5 rounded-xl">
-                <div class="flex justify-between items-center mb-4">
+                <div class="flex justify-between items-center mb-3">
                     <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">CASHFLOW GRAPH</h3>
-                    <span class="text-[10px] text-slate-500">Pemasukan vs Pengeluaran</span>
+                    <span class="text-[10px] text-slate-500">Income vs Outcome vs Net</span>
                 </div>
-                <div class="h-64">
+                <div class="h-60">
                     <canvas id="cashflowChart"></canvas>
                 </div>
             </div>
 
-            <!-- Chart 2: Cashflow Ratio Graph -->
+            <!-- Chart 2: Savings / Balance Trend -->
             <div class="bg-hudCard border border-hudBorder p-5 rounded-xl">
-                <div class="flex justify-between items-center mb-4">
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">CASHFLOW RATIO (%)</h3>
-                    <span class="text-[10px] text-slate-500">Target Line: 25%</span>
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">SAVINGS / BALANCE TREND</h3>
+                    <span class="text-[10px] text-slate-500">Cumulative & Linear Trendline</span>
                 </div>
-                <div class="h-64">
+                <div class="h-60">
+                    <canvas id="balanceChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Chart 3: Cashflow Ratio (%) -->
+            <div class="bg-hudCard border border-hudBorder p-5 rounded-xl">
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">CASHFLOW RATIO (%)</h3>
+                    <span class="text-[10px] text-slate-500">Benchmark Target: >25%</span>
+                </div>
+                <div class="h-60">
                     <canvas id="ratioChart"></canvas>
                 </div>
             </div>
 
-            <!-- Chart 3: Savings / Balance Trend -->
+            <!-- Chart 4: Category Expense Breakdown (Doughnut Chart) -->
             <div class="bg-hudCard border border-hudBorder p-5 rounded-xl">
-                <div class="flex justify-between items-center mb-4">
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">SAVINGS / BALANCE TREND</h3>
-                    <span class="text-[10px] text-slate-500">Pertumbuhan & Linearity</span>
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">EXPENSE BY CATEGORY</h3>
+                    <span class="text-[10px] text-slate-500">Needs vs Wants Distribution</span>
                 </div>
-                <div class="h-64">
-                    <canvas id="balanceChart"></canvas>
+                <div class="h-60 flex items-center justify-center">
+                    <canvas id="categoryChart"></canvas>
                 </div>
             </div>
         </div>
 
-        <!-- REKAPITULASI PERIODIK & NERACA KEUANGAN TABLE -->
+        <!-- REKAPITULASI PERIODIK & ANALISIS RISIKO TABLE -->
         <div class="bg-hudCard border border-hudBorder p-6 rounded-xl mb-8 overflow-x-auto">
-            <h3 class="text-sm font-bold text-white mb-1 uppercase tracking-wider">Rekapitulasi Periodik & Analisis Risiko</h3>
-            <p class="text-xs text-slate-400 mb-4">Metrik Neraca Keuangan: Rata-rata (AVG), Deviasi (DEV), Ekstremum (MAX/MIN), dan Scenarios</p>
+            <div class="flex justify-between items-center mb-4">
+                <div>
+                    <h3 class="text-sm font-bold text-white uppercase tracking-wider">Rekapitulasi Periodik & Analisis Skenario Risk Engine</h3>
+                    <p class="text-xs text-slate-400">Statistik Keuangan: Rata-rata (AVG), Deviasi (DEV), Ekstremum (MAX/MIN), dan Proyeksi Skenario</p>
+                </div>
+            </div>
 
             <table class="w-full text-xs text-left border-collapse">
                 <thead>
@@ -162,9 +213,54 @@
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-hudBorder/50 font-mono" id="rekapTableBody">
-                    <!-- Populated dynamically by JS -->
+                    <!-- Populated dynamically -->
                 </tbody>
             </table>
+        </div>
+    </div>
+
+    <!-- TRANSACTIONS PREVIEW MODAL / SUB-WINDOW (ANIMATED) -->
+    <div id="txModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
+        <div id="txModalContent" class="bg-hudCard border border-hudBorder rounded-2xl w-full max-w-5xl max-h-[85vh] flex flex-col transform scale-95 transition-all duration-300 shadow-2xl overflow-hidden">
+            <!-- Modal Header -->
+            <div class="p-4 md:p-5 border-b border-hudBorder flex justify-between items-center bg-hudBg/50">
+                <div>
+                    <h3 class="text-base font-bold text-white flex items-center gap-2">
+                        <span>📋 Preview Transaksi</span>
+                        <span class="text-xs text-slate-400 font-normal">(Read-Only)</span>
+                    </h3>
+                    <p class="text-xs text-slate-400">Tekan <kbd class="px-1.5 py-0.5 bg-hudBorder rounded text-slate-200 font-mono text-[10px]">ESC</kbd> atau <kbd class="px-1.5 py-0.5 bg-hudBorder rounded text-slate-200 font-mono text-[10px]">Backspace</kbd> untuk menutup</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <input type="text" id="txSearchInput" placeholder="Cari transaksi..." class="bg-hudBg border border-hudBorder rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-500 w-44 md:w-64">
+                    <button id="btnCloseTxModal" class="text-slate-400 hover:text-white text-lg font-bold px-2 py-1">✕</button>
+                </div>
+            </div>
+
+            <!-- Modal Table Body -->
+            <div class="p-4 overflow-y-auto flex-1">
+                <table class="w-full text-xs text-left border-collapse">
+                    <thead class="sticky top-0 bg-hudCard border-b border-hudBorder text-slate-400">
+                        <tr>
+                            <th class="p-2.5">Tanggal</th>
+                            <th class="p-2.5">Judul / Deskripsi</th>
+                            <th class="p-2.5">Kategori</th>
+                            <th class="p-2.5">Akun</th>
+                            <th class="p-2.5">Tipe</th>
+                            <th class="p-2.5 text-right">Jumlah</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-hudBorder/50 font-mono" id="txTableBody">
+                        <!-- Populated dynamically -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-3 border-t border-hudBorder bg-hudBg/50 flex justify-between items-center text-xs text-slate-400">
+                <span id="txCountLabel">Menampilkan 0 transaksi</span>
+                <button id="btnCloseTxModalFooter" class="bg-hudBorder hover:bg-slate-700 text-white px-4 py-1.5 rounded-lg font-semibold transition">Tutup</button>
+            </div>
         </div>
     </div>
 
@@ -174,6 +270,7 @@
         
         const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
         
+        let rawTransactionsData = [];
         let chartInstances = {};
 
         const loginScreen = document.getElementById('loginScreen');
@@ -181,6 +278,15 @@
         const loginForm = document.getElementById('loginForm');
         const loginError = document.getElementById('loginError');
         const btnLogout = document.getElementById('btnLogout');
+        const periodFilter = document.getElementById('periodFilter');
+
+        // Modal Elements
+        const txModal = document.getElementById('txModal');
+        const txModalContent = document.getElementById('txModalContent');
+        const btnOpenTxModal = document.getElementById('btnOpenTxModal');
+        const btnCloseTxModal = document.getElementById('btnCloseTxModal');
+        const btnCloseTxModalFooter = document.getElementById('btnCloseTxModalFooter');
+        const txSearchInput = document.getElementById('txSearchInput');
 
         async function checkUserSession() {
             const { data: { session } } = await supabaseClient.auth.getSession();
@@ -227,7 +333,76 @@
             showLogin();
         });
 
-        // HELPER STATISTIK
+        // MODAL TOGGLE WITH ANIMATION
+        function openTxModal() {
+            txModal.classList.remove('opacity-0', 'pointer-events-none');
+            txModalContent.classList.remove('scale-95');
+            txModalContent.classList.add('scale-100');
+            renderTxTable(rawTransactionsData);
+        }
+
+        function closeTxModal() {
+            txModalContent.classList.remove('scale-100');
+            txModalContent.classList.add('scale-95');
+            txModal.classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        btnOpenTxModal.addEventListener('click', openTxModal);
+        btnCloseTxModal.addEventListener('click', closeTxModal);
+        btnCloseTxModalFooter.addEventListener('click', closeTxModal);
+
+        // KEYBOARD SHORTCUTS (ESC / Backspace)
+        document.addEventListener('keydown', function(e) {
+            if (txModal.classList.contains('opacity-0')) return; // Modal is closed
+
+            if (e.key === 'Escape' || (e.key === 'Backspace' && document.activeElement !== txSearchInput)) {
+                e.preventDefault();
+                closeTxModal();
+            }
+        });
+
+        txSearchInput.addEventListener('input', function(e) {
+            const query = e.target.value.toLowerCase();
+            const filtered = rawTransactionsData.filter(tx => 
+                (tx.title && tx.title.toLowerCase().includes(query)) ||
+                (tx.category && tx.category.toLowerCase().includes(query)) ||
+                (tx.account && tx.account.toLowerCase().includes(query)) ||
+                (tx.type && tx.type.toLowerCase().includes(query)) ||
+                tx.date.includes(query)
+            );
+            renderTxTable(filtered);
+        });
+
+        function renderTxTable(txs) {
+            const tbody = document.getElementById('txTableBody');
+            document.getElementById('txCountLabel').innerText = `Menampilkan ${txs.length} dari ${rawTransactionsData.length} transaksi`;
+
+            if (!txs.length) {
+                tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-500">Tidak ada data transaksi ditemukan</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = txs.map(tx => {
+                const isIncome = tx.type === 'INCOME';
+                const typeClass = isIncome ? 'text-emerald-400 bg-emerald-950/40 border-emerald-800' : 'text-red-400 bg-red-950/40 border-red-800';
+                return `
+                    <tr class="hover:bg-hudBg/40 transition">
+                        <td class="p-2.5 text-slate-300">${tx.date.split('T')[0]}</td>
+                        <td class="p-2.5 font-sans font-semibold text-white">${tx.title || tx.description || '-'}</td>
+                        <td class="p-2.5 text-slate-400">${tx.category || 'Uncategorized'}</td>
+                        <td class="p-2.5 text-slate-400">${tx.account || 'Default'}</td>
+                        <td class="p-2.5">
+                            <span class="text-[10px] px-1.5 py-0.5 rounded border ${typeClass}">${tx.type}</span>
+                        </td>
+                        <td class="p-2.5 text-right font-bold ${isIncome ? 'text-emerald-400' : 'text-red-400'}">
+                            ${formatIDR(Number(tx.amount))}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // STATISTICAL HELPERS
         function calcMean(arr) {
             if (!arr.length) return 0;
             return arr.reduce((a, b) => a + b, 0) / arr.length;
@@ -271,14 +446,39 @@
                 return;
             }
 
-            processAndRenderData(data);
+            rawTransactionsData = data || [];
+            processAndRenderData();
         }
 
-        function processAndRenderData(data) {
+        periodFilter.addEventListener('change', processAndRenderData);
+
+        function filterDataByPeriod(data, period) {
+            if (period === 'all' || !data.length) return data;
+            
+            const now = new Date();
+            return data.filter(tx => {
+                const txDate = new Date(tx.date);
+                if (period === 'this_month') {
+                    return txDate.getMonth() === now.getMonth() && txDate.getFullYear() === now.getFullYear();
+                } else if (period === 'this_year') {
+                    return txDate.getFullYear() === now.getFullYear();
+                } else if (period === 'last_3_months') {
+                    const threeMonthsAgo = new Date();
+                    threeMonthsAgo.setMonth(now.getMonth() - 3);
+                    return txDate >= threeMonthsAgo;
+                }
+                return true;
+            });
+        }
+
+        function processAndRenderData() {
+            const selectedPeriod = periodFilter.value;
+            const filteredTxs = filterDataByPeriod(rawTransactionsData, selectedPeriod);
+
             let totalIncome = 0;
             let totalExpense = 0;
 
-            data.forEach(tx => {
+            filteredTxs.forEach(tx => {
                 if (tx.type === 'INCOME') totalIncome += Number(tx.amount);
                 if (tx.type === 'EXPENSE') totalExpense += Number(tx.amount);
             });
@@ -290,7 +490,7 @@
             const dateMap = {};
             let runningBalance = 0;
 
-            data.forEach(tx => {
+            filteredTxs.forEach(tx => {
                 const d = tx.date.split('T')[0];
                 if (!dateMap[d]) {
                     dateMap[d] = { income: 0, expense: 0, cashflow: 0 };
@@ -321,37 +521,65 @@
                 dailyRatios.push(inc > 0 ? (cf / inc) * 100 : (cf < 0 ? -100 : 0));
             });
 
-            // Grouping by Month
+            // Grouping by Month & Category
             const monthMap = {};
-            data.forEach(tx => {
+            const categoryMap = {};
+
+            filteredTxs.forEach(tx => {
                 if (tx.type === 'EXPENSE') {
-                    const m = tx.date.substring(0, 7); // YYYY-MM
+                    const m = tx.date.substring(0, 7);
+                    const cat = tx.category || 'Uncategorized';
                     monthMap[m] = (monthMap[m] || 0) + Number(tx.amount);
+                    categoryMap[cat] = (categoryMap[cat] || 0) + Number(tx.amount);
                 }
             });
+
             const monthlyExpenses = Object.values(monthMap);
+            const avgMonthlyExpense = calcMean(monthlyExpenses);
+
+            // Financial Runway Calculation (Emergency Buffer in Months)
+            const runwayMonths = avgMonthlyExpense > 0 ? (runningBalance / avgMonthlyExpense) : 0;
 
             // Update KPI Cards
-            document.getElementById('kpiTotalTx').innerText = data.length;
+            document.getElementById('kpiTotalTx').innerText = filteredTxs.length;
             document.getElementById('kpiIncome').innerText = formatIDR(totalIncome);
             document.getElementById('kpiExpense').innerText = formatIDR(totalExpense);
             document.getElementById('kpiNet').innerText = formatIDR(netCashflow);
             document.getElementById('kpiBalance').innerText = formatIDR(runningBalance);
             
+            // Cashflow Ratio Badge
             const ratioElem = document.getElementById('kpiRatio');
             const ratioBadge = document.getElementById('ratioBadge');
             ratioElem.innerText = cashflowRatio.toFixed(1) + '%';
             if (cashflowRatio >= 25) {
-                ratioElem.className = 'text-lg md:text-xl font-black text-neonGreen';
+                ratioElem.className = 'text-lg font-black text-neonGreen';
                 ratioBadge.innerText = 'TARGET MET';
-                ratioBadge.className = 'text-[10px] px-1.5 py-0.5 rounded font-bold uppercase bg-emerald-950 text-emerald-400 border border-emerald-800';
+                ratioBadge.className = 'text-[9px] px-1 py-0.5 rounded font-bold uppercase bg-emerald-950 text-emerald-400 border border-emerald-800';
             } else {
-                ratioElem.className = 'text-lg md:text-xl font-black text-neonRed';
-                ratioBadge.innerText = 'BELOW TARGET';
-                ratioBadge.className = 'text-[10px] px-1.5 py-0.5 rounded font-bold uppercase bg-red-950 text-red-400 border border-red-800';
+                ratioElem.className = 'text-lg font-black text-neonRed';
+                ratioBadge.innerText = 'LOW';
+                ratioBadge.className = 'text-[9px] px-1 py-0.5 rounded font-bold uppercase bg-red-950 text-red-400 border border-red-800';
             }
 
-            // Calculate Rekapitulasi Periodik
+            // Runway Badge
+            const runwayElem = document.getElementById('kpiRunway');
+            const runwayBadge = document.getElementById('runwayBadge');
+            runwayElem.innerText = runwayMonths > 0 ? runwayMonths.toFixed(1) + ' Bln' : 'N/A';
+            if (runwayMonths >= 6) {
+                runwayElem.className = 'text-lg font-black text-neonGreen';
+                runwayBadge.innerText = 'SAFE (>6M)';
+                runwayBadge.className = 'text-[9px] px-1 py-0.5 rounded font-bold uppercase bg-emerald-950 text-emerald-400 border border-emerald-800';
+            } else if (runwayMonths >= 3) {
+                runwayElem.className = 'text-lg font-black text-neonYellow';
+                runwayBadge.innerText = 'WARN (3-6M)';
+                runwayBadge.className = 'text-[9px] px-1 py-0.5 rounded font-bold uppercase bg-amber-950 text-amber-400 border border-amber-800';
+            } else {
+                runwayElem.className = 'text-lg font-black text-neonRed';
+                runwayBadge.innerText = 'CRITICAL (<3M)';
+                runwayBadge.className = 'text-[9px] px-1 py-0.5 rounded font-bold uppercase bg-red-950 text-red-400 border border-red-800';
+            }
+
+            // Calculate Rekapitulasi Table
             renderRekapTable({
                 incomes: dailyIncomes,
                 expenses: dailyExpenses,
@@ -367,7 +595,8 @@
                 expenses: dailyExpenses.slice(-30),
                 cashflows: dailyCashflows.slice(-30),
                 balances: dailyBalances.slice(-30),
-                ratios: dailyRatios.slice(-30)
+                ratios: dailyRatios.slice(-30),
+                categoryMap: categoryMap
             });
         }
 
@@ -479,11 +708,36 @@
                 }
             });
 
-            // Chart 2: Cashflow Ratio (%)
+            // Chart 2: Balance Trend
+            if (chartInstances.balance) chartInstances.balance.destroy();
+            const ctx2 = document.getElementById('balanceChart').getContext('2d');
+            const trendline = getLinearTrend(series.balances);
+
+            chartInstances.balance = new Chart(ctx2, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        { label: 'Balance', data: series.balances, borderColor: '#c084fc', backgroundColor: 'rgba(192, 132, 252, 0.1)', fill: true },
+                        { label: 'Trend (Linear)', data: trendline, borderColor: '#06b6d4', borderDash: [4, 4], pointRadius: 0, borderWidth: 1.5 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { labels: { color: '#94a3b8', font: { size: 10 } } } },
+                    scales: {
+                        x: { ticks: { color: '#64748b', font: { size: 9 } }, grid: { color: '#1f2937' } },
+                        y: { ticks: { color: '#64748b', font: { size: 9 } }, grid: { color: '#1f2937' } }
+                    }
+                }
+            });
+
+            // Chart 3: Cashflow Ratio (%)
             if (chartInstances.ratio) chartInstances.ratio.destroy();
-            const ctx2 = document.getElementById('ratioChart').getContext('2d');
+            const ctx3 = document.getElementById('ratioChart').getContext('2d');
             const targetLine = new Array(labels.length).fill(25);
-            chartInstances.ratio = new Chart(ctx2, {
+            chartInstances.ratio = new Chart(ctx3, {
                 type: 'line',
                 data: {
                     labels: labels,
@@ -503,27 +757,29 @@
                 }
             });
 
-            // Chart 3: Savings / Balance Trend (Line + Linear Trendline)
-            if (chartInstances.balance) chartInstances.balance.destroy();
-            const ctx3 = document.getElementById('balanceChart').getContext('2d');
-            const trendline = getLinearTrend(series.balances);
+            // Chart 4: Category Expense Breakdown (Doughnut)
+            if (chartInstances.category) chartInstances.category.destroy();
+            const ctx4 = document.getElementById('categoryChart').getContext('2d');
+            const catLabels = Object.keys(series.categoryMap);
+            const catValues = Object.values(series.categoryMap);
+            const palette = ['#ef4444', '#f59e0b', '#06b6d4', '#8b5cf6', '#ec4899', '#10b981', '#6366f1', '#64748b'];
 
-            chartInstances.balance = new Chart(ctx3, {
-                type: 'line',
+            chartInstances.category = new Chart(ctx4, {
+                type: 'doughnut',
                 data: {
-                    labels: labels,
-                    datasets: [
-                        { label: 'Balance', data: series.balances, borderColor: '#c084fc', backgroundColor: 'rgba(192, 132, 252, 0.1)', fill: true },
-                        { label: 'Trend (Linear)', data: trendline, borderColor: '#06b6d4', borderDash: [4, 4], pointRadius: 0, borderWidth: 1.5 }
-                    ]
+                    labels: catLabels.length ? catLabels : ['Belum Ada Data'],
+                    datasets: [{
+                        data: catValues.length ? catValues : [1],
+                        backgroundColor: catValues.length ? palette.slice(0, catLabels.length) : ['#1f2937'],
+                        borderWidth: 2,
+                        borderColor: '#111827'
+                    }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    plugins: { legend: { labels: { color: '#94a3b8', font: { size: 10 } } } },
-                    scales: {
-                        x: { ticks: { color: '#64748b', font: { size: 9 } }, grid: { color: '#1f2937' } },
-                        y: { ticks: { color: '#64748b', font: { size: 9 } }, grid: { color: '#1f2937' } }
+                    plugins: {
+                        legend: { position: 'right', labels: { color: '#94a3b8', font: { size: 9 }, boxWidth: 12 } }
                     }
                 }
             });
