@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Financial HUD Pro - Analytics & Risk Engine</title>
 
-    <!-- Favicon & PWA App Icons -->
+    <!-- Favicon & PWA App Icons (Unified icon-pc.png) -->
     <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/tomoxyo157/financial-hud/5d008a9d9792b9d9378dd5af7bb3fd29cda1d316/icon-pc.png">
     <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/tomoxyo157/financial-hud/5d008a9d9792b9d9378dd5af7bb3fd29cda1d316/icon-pc.png">
     <link rel="manifest" id="pwa-manifest">
     <meta name="theme-color" content="#0b0f19">
 
-    <!-- Third-Party Libraries (CDN) -->
+    <!-- Third-Party Libraries -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
@@ -77,13 +77,12 @@
             <div>
                 <h1 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
                     <span>⚡ FINANCIAL HUD PRO</span>
-                    <span class="text-[10px] bg-cyan-950 border border-cyan-500/30 text-cyan-400 px-2 py-0.5 rounded-full font-mono">v3.6 Optimized</span>
+                    <span class="text-[10px] bg-cyan-950 border border-cyan-500/30 text-cyan-400 px-2 py-0.5 rounded-full font-mono">v3.7 Final</span>
                 </h1>
                 <p class="text-xs text-slate-400">Single Source of Truth & Emergency Buffer Analytics</p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
-                <!-- Filter Periode -->
                 <div class="flex-1 sm:flex-none flex items-center justify-between gap-2 bg-hudCard border border-hudBorder px-3 py-2 rounded-xl">
                     <span class="text-xs text-slate-400">📅 Periode:</span>
                     <select id="periodFilter" class="bg-transparent text-xs text-cyan-400 font-semibold focus:outline-none cursor-pointer">
@@ -94,20 +93,17 @@
                     </select>
                 </div>
 
-                <!-- Preview Transactions Button -->
                 <button id="btnOpenTxModal" class="bg-hudCard hover:bg-slate-800 border border-hudBorder text-slate-200 px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-2">
                     <i data-feather="list" class="w-3.5 h-3.5 text-cyan-400"></i>
                     <span>Preview Transaksi</span>
                 </button>
 
-                <!-- CSV Import -->
                 <label class="cursor-pointer bg-cyan-600 hover:bg-cyan-500 text-white px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-2 shadow-lg shadow-cyan-900/40">
                     <i data-feather="upload" class="w-3.5 h-3.5"></i>
                     <span>Import CSV</span>
                     <input type="file" id="csvFileInput" accept=".csv" class="hidden" />
                 </label>
 
-                <!-- Logout -->
                 <button id="btnLogout" class="bg-red-950/60 hover:bg-red-900 border border-red-500/30 text-red-400 px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
                     <i data-feather="log-out" class="w-3.5 h-3.5"></i>
                     <span>Keluar</span>
@@ -180,7 +176,7 @@
             </div>
         </div>
 
-        <!-- CHARTS GRID (2x2 Desktop, 1 Col Mobile) -->
+        <!-- CHARTS GRID -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div class="bg-hudCard border border-hudBorder p-5 rounded-2xl">
                 <div class="flex justify-between items-center mb-4">
@@ -359,8 +355,9 @@
     </div>
 
     <script>
-        // 1. INLINE PWA MANIFEST GENERATOR
+        // 1. INLINE PWA MANIFEST (Unified Icon)
         (function initPWA() {
+            const iconUrl = "https://raw.githubusercontent.com/tomoxyo157/financial-hud/5d008a9d9792b9d9378dd5af7bb3fd29cda1d316/icon-pc.png";
             const manifest = {
                 name: "Financial HUD Pro",
                 short_name: "FinHUD",
@@ -370,25 +367,15 @@
                 background_color: "#0b0f19",
                 theme_color: "#0b0f19",
                 icons: [
-                    {
-                        src: "https://raw.githubusercontent.com/tomoxyo157/financial-hud/5d008a9d9792b9d9378dd5af7bb3fd29cda1d316/icon-pc.png",
-                        sizes: "192x192",
-                        type: "image/png",
-                        purpose: "any maskable"
-                    },
-                    {
-                        src: "https://raw.githubusercontent.com/tomoxyo157/financial-hud/5d008a9d9792b9d9378dd5af7bb3fd29cda1d316/icon-pc.png",
-                        sizes: "512x512",
-                        type: "image/png",
-                        purpose: "any maskable"
-                    }
+                    { src: iconUrl, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+                    { src: iconUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }
                 ]
             };
             const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
             document.getElementById('pwa-manifest').setAttribute('href', URL.createObjectURL(blob));
         })();
 
-        // 2. SUPABASE & APP CONFIG
+        // 2. SUPABASE & CONFIG
         const SUPABASE_URL = 'https://movcjscdntwckaslnumn.supabase.co';
         const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1vdmNqc2NkbnR3Y2thc2xudW1uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUwNDU3ODUsImV4cCI6MjEwMDYyMTc4NX0.rGYGREApohqwSaArGr4DtZXeuUJ0OUE7QeOyNjpswv8';
         const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -396,6 +383,7 @@
         let rawTransactionsData = [];
         let chartInstances = {};
         let sortConfig = { key: 'date', dir: 'desc' };
+        let modalStack = 0;
 
         const INFO_DEFINITIONS = {
             total_tx: "Total Transaksi: Jumlah kuantitas rekaman transaksi finansial yang tersimpan dalam database Anda.",
@@ -412,7 +400,6 @@
             rekap_table: "Rekapitulasi Periodik & Risk Engine: Menghitung statistik Rata-rata (AVG), Deviasi (DEV), Ekstremum (MAX/MIN), serta proyeksi skenario terbaik/terburuk untuk manajemen risiko."
         };
 
-        // DOM Elements
         const loginScreen = document.getElementById('loginScreen');
         const dashboardScreen = document.getElementById('dashboardScreen');
         const loginForm = document.getElementById('loginForm');
@@ -447,34 +434,65 @@
 
         btnLogout.addEventListener('click', async function() { await supabaseClient.auth.signOut(); showLogin(); });
 
-        // MODAL HELPERS
+        // MODAL & HISTORY MANAGEMENT (ANDROID BACK BUTTON HANDLING)
         function openModal(modalEl, contentEl) {
-            modalEl.classList.remove('opacity-0', 'pointer-events-none');
-            contentEl.classList.remove('scale-95'); contentEl.classList.add('scale-100');
-        }
-
-        function closeModal(modalEl, contentEl) {
-            contentEl.classList.remove('scale-100'); contentEl.classList.add('scale-95');
-            modalEl.classList.add('opacity-0', 'pointer-events-none');
-        }
-
-        document.getElementById('btnOpenTxModal').addEventListener('click', () => { openModal(txModal, txModalContent); renderTxTable(); });
-        document.getElementById('btnCloseTxModal').addEventListener('click', () => closeModal(txModal, txModalContent));
-        document.getElementById('btnCloseTxModalFooter').addEventListener('click', () => closeModal(txModal, txModalContent));
-
-        document.getElementById('btnCloseEditModal').addEventListener('click', () => closeModal(editTxModal, editTxModalContent));
-        document.getElementById('btnCancelEdit').addEventListener('click', () => closeModal(editTxModal, editTxModalContent));
-
-        document.getElementById('btnCloseInfoModal').addEventListener('click', () => closeModal(infoModal, infoModalContent));
-        document.getElementById('btnCloseInfoBtn').addEventListener('click', () => closeModal(infoModal, infoModalContent));
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeModal(txModal, txModalContent); closeModal(editTxModal, editTxModalContent); closeModal(infoModal, infoModalContent);
+            if (modalEl.classList.contains('opacity-0')) {
+                modalEl.classList.remove('opacity-0', 'pointer-events-none');
+                contentEl.classList.remove('scale-95');
+                contentEl.classList.add('scale-100');
+                history.pushState({ modalOpen: true }, '');
+                modalStack++;
             }
-            if (e.key === 'Backspace' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
-                e.preventDefault();
-                closeModal(txModal, txModalContent); closeModal(editTxModal, editTxModalContent); closeModal(infoModal, infoModalContent);
+        }
+
+        function closeModalManual(modalEl, contentEl) {
+            if (!modalEl.classList.contains('opacity-0')) {
+                if (modalStack > 0) {
+                    history.back();
+                } else {
+                    closeModalDirect(modalEl, contentEl);
+                }
+            }
+        }
+
+        function closeModalDirect(modalEl, contentEl) {
+            if (!modalEl.classList.contains('opacity-0')) {
+                contentEl.classList.remove('scale-100');
+                contentEl.classList.add('scale-95');
+                modalEl.classList.add('opacity-0', 'pointer-events-none');
+                modalStack = Math.max(0, modalStack - 1);
+            }
+        }
+
+        // Android / Browser Back Button Event Listener
+        window.addEventListener('popstate', () => {
+            if (modalStack > 0) {
+                closeModalDirect(infoModal, infoModalContent);
+                closeModalDirect(editTxModal, editTxModalContent);
+                closeModalDirect(txModal, txModalContent);
+            }
+        });
+
+        // Modal Triggers
+        document.getElementById('btnOpenTxModal').addEventListener('click', () => { openModal(txModal, txModalContent); renderTxTable(); });
+        document.getElementById('btnCloseTxModal').addEventListener('click', () => closeModalManual(txModal, txModalContent));
+        document.getElementById('btnCloseTxModalFooter').addEventListener('click', () => closeModalManual(txModal, txModalContent));
+
+        document.getElementById('btnCloseEditModal').addEventListener('click', () => closeModalManual(editTxModal, editTxModalContent));
+        document.getElementById('btnCancelEdit').addEventListener('click', () => closeModalManual(editTxModal, editTxModalContent));
+
+        document.getElementById('btnCloseInfoModal').addEventListener('click', () => closeModalManual(infoModal, infoModalContent));
+        document.getElementById('btnCloseInfoBtn').addEventListener('click', () => closeModalManual(infoModal, infoModalContent));
+
+        // PC Keyboard Shortcuts (ESC & Backspace)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' || (e.key === 'Backspace' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName))) {
+                if (modalStack > 0) {
+                    e.preventDefault();
+                    if (!infoModal.classList.contains('opacity-0')) closeModalManual(infoModal, infoModalContent);
+                    else if (!editTxModal.classList.contains('opacity-0')) closeModalManual(editTxModal, editTxModalContent);
+                    else if (!txModal.classList.contains('opacity-0')) closeModalManual(txModal, txModalContent);
+                }
             }
         });
 
@@ -589,7 +607,7 @@
 
             const { error } = await supabaseClient.from('transactions').update(updated).eq('id', id);
             if (error) alert('Gagal mengupdate: ' + error.message);
-            else { closeModal(editTxModal, editTxModalContent); loadDashboardData(); }
+            else { closeModalManual(editTxModal, editTxModalContent); loadDashboardData(); }
         });
 
         window.deleteTx = async function(id) {
