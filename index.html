@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Financial HUD - Secure PWA</title>
+    <title>Financial HUD Pro - Analytics & Risk Management</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Chart.js -->
@@ -23,7 +23,8 @@
                         hudBorder: '#1f2937',
                         neonGreen: '#10b981',
                         neonCyan: '#06b6d4',
-                        neonRed: '#ef4444'
+                        neonRed: '#ef4444',
+                        neonYellow: '#f59e0b'
                     }
                 }
             }
@@ -35,8 +36,8 @@
     <!-- LOGIN SCREEN -->
     <div id="loginScreen" class="flex items-center justify-center min-h-[80vh]">
         <div class="bg-hudCard border border-hudBorder p-8 rounded-2xl w-full max-w-md shadow-2xl">
-            <h2 class="text-2xl font-black text-white mb-2 text-center">⚡ FINANCIAL HUD</h2>
-            <p class="text-xs text-slate-400 text-center mb-6">Silakan login untuk mengakses data keuangan Anda</p>
+            <h2 class="text-2xl font-black text-white mb-2 text-center">⚡ FINANCIAL HUD PRO</h2>
+            <p class="text-xs text-slate-400 text-center mb-6">Silakan login untuk mengakses Analytics & Risk Engine</p>
             
             <form id="loginForm" class="space-y-4">
                 <div>
@@ -48,7 +49,7 @@
                     <input type="password" id="passwordInput" required class="w-full bg-hudBg border border-hudBorder rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-cyan-500" placeholder="••••••••">
                 </div>
                 <button type="submit" class="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-semibold py-2.5 rounded-lg transition shadow-lg shadow-cyan-900/40 text-sm">
-                    Masuk ke Dashboard
+                    Masuk ke Dashboard Pro
                 </button>
             </form>
             <p id="loginError" class="text-xs text-neonRed text-center mt-4 hidden"></p>
@@ -60,9 +61,10 @@
         <header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4 border-b border-hudBorder pb-4">
             <div>
                 <h1 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-                    <span>⚡ FINANCIAL HUD</span>
+                    <span>⚡ FINANCIAL HUD PRO</span>
+                    <span class="text-xs bg-cyan-950 border border-cyan-500/30 text-cyan-400 px-2 py-0.5 rounded-full">v2.0 Analytics</span>
                 </h1>
-                <p class="text-xs text-slate-400">Single Source of Truth Financial Analytics</p>
+                <p class="text-xs text-slate-400">Single Source of Truth & Advanced Balance Analytics</p>
             </div>
             <div class="flex items-center gap-3 flex-wrap">
                 <label class="cursor-pointer bg-cyan-600 hover:bg-cyan-500 text-white px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 shadow-lg shadow-cyan-900/40">
@@ -75,32 +77,94 @@
             </div>
         </header>
 
-        <!-- KPI Cards -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+        <!-- KPI Cards Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
             <div class="bg-hudCard border border-hudBorder p-4 rounded-xl">
                 <p class="text-xs text-slate-400 mb-1">Total Transaksi</p>
-                <h2 class="text-xl md:text-2xl font-black text-white" id="kpiTotalTx">0</h2>
+                <h2 class="text-lg md:text-xl font-black text-white" id="kpiTotalTx">0</h2>
             </div>
             <div class="bg-hudCard border border-hudBorder p-4 rounded-xl">
                 <p class="text-xs text-slate-400 mb-1">Total Pemasukan</p>
-                <h2 class="text-xl md:text-2xl font-black text-neonGreen" id="kpiIncome">Rp 0</h2>
+                <h2 class="text-lg md:text-xl font-black text-neonGreen" id="kpiIncome">Rp 0</h2>
             </div>
             <div class="bg-hudCard border border-hudBorder p-4 rounded-xl">
                 <p class="text-xs text-slate-400 mb-1">Total Pengeluaran</p>
-                <h2 class="text-xl md:text-2xl font-black text-neonRed" id="kpiExpense">Rp 0</h2>
+                <h2 class="text-lg md:text-xl font-black text-neonRed" id="kpiExpense">Rp 0</h2>
             </div>
             <div class="bg-hudCard border border-hudBorder p-4 rounded-xl">
                 <p class="text-xs text-slate-400 mb-1">Net Cashflow</p>
-                <h2 class="text-xl md:text-2xl font-black text-neonCyan" id="kpiNet">Rp 0</h2>
+                <h2 class="text-lg md:text-xl font-black text-neonCyan" id="kpiNet">Rp 0</h2>
+            </div>
+            <div class="bg-hudCard border border-hudBorder p-4 rounded-xl">
+                <p class="text-xs text-slate-400 mb-1">Cashflow Ratio (Target >25%)</p>
+                <div class="flex items-center gap-2">
+                    <h2 class="text-lg md:text-xl font-black" id="kpiRatio">0%</h2>
+                    <span id="ratioBadge" class="text-[10px] px-1.5 py-0.5 rounded font-bold uppercase"></span>
+                </div>
+            </div>
+            <div class="bg-hudCard border border-hudBorder p-4 rounded-xl">
+                <p class="text-xs text-slate-400 mb-1">Aset / Total Saldo</p>
+                <h2 class="text-lg md:text-xl font-black text-purple-400" id="kpiBalance">Rp 0</h2>
             </div>
         </div>
 
-        <!-- Main Chart -->
-        <div class="bg-hudCard border border-hudBorder p-5 rounded-xl mb-8">
-            <h3 class="text-sm font-bold text-slate-300 mb-4">Grafik Pemasukan & Pengeluaran Harian</h3>
-            <div class="h-64 md:h-80">
-                <canvas id="mainChart"></canvas>
+        <!-- Charts Grid (3 Main Charts) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            <!-- Chart 1: Cashflow Graph -->
+            <div class="bg-hudCard border border-hudBorder p-5 rounded-xl">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">CASHFLOW GRAPH</h3>
+                    <span class="text-[10px] text-slate-500">Pemasukan vs Pengeluaran</span>
+                </div>
+                <div class="h-64">
+                    <canvas id="cashflowChart"></canvas>
+                </div>
             </div>
+
+            <!-- Chart 2: Cashflow Ratio Graph -->
+            <div class="bg-hudCard border border-hudBorder p-5 rounded-xl">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">CASHFLOW RATIO (%)</h3>
+                    <span class="text-[10px] text-slate-500">Target Line: 25%</span>
+                </div>
+                <div class="h-64">
+                    <canvas id="ratioChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Chart 3: Savings / Balance Trend -->
+            <div class="bg-hudCard border border-hudBorder p-5 rounded-xl">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">SAVINGS / BALANCE TREND</h3>
+                    <span class="text-[10px] text-slate-500">Pertumbuhan & Linearity</span>
+                </div>
+                <div class="h-64">
+                    <canvas id="balanceChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- REKAPITULASI PERIODIK & NERACA KEUANGAN TABLE -->
+        <div class="bg-hudCard border border-hudBorder p-6 rounded-xl mb-8 overflow-x-auto">
+            <h3 class="text-sm font-bold text-white mb-1 uppercase tracking-wider">Rekapitulasi Periodik & Analisis Risiko</h3>
+            <p class="text-xs text-slate-400 mb-4">Metrik Neraca Keuangan: Rata-rata (AVG), Deviasi (DEV), Ekstremum (MAX/MIN), dan Scenarios</p>
+
+            <table class="w-full text-xs text-left border-collapse">
+                <thead>
+                    <tr class="border-b border-hudBorder text-slate-400 bg-hudBg/50">
+                        <th class="p-3">METRIK / INDIKATOR</th>
+                        <th class="p-3 text-right">INCOME</th>
+                        <th class="p-3 text-right">OUTCOME</th>
+                        <th class="p-3 text-right">CASHFLOW</th>
+                        <th class="p-3 text-right">BALANCE</th>
+                        <th class="p-3 text-right">HARIAN (OUT)</th>
+                        <th class="p-3 text-right">BULANAN (OUT)</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-hudBorder/50 font-mono" id="rekapTableBody">
+                    <!-- Populated dynamically by JS -->
+                </tbody>
+            </table>
         </div>
     </div>
 
@@ -108,9 +172,9 @@
         const SUPABASE_URL = 'https://movcjscdntwckaslnumn.supabase.co';
         const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1vdmNqc2NkbnR3Y2thc2xudW1uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUwNDU3ODUsImV4cCI6MjEwMDYyMTc4NX0.rGYGREApohqwSaArGr4DtZXeuUJ0OUE7QeOyNjpswv8';
         
-        // Menggunakan nama 'supabaseClient' untuk menghindari bentrok identifier
         const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-        let myChart = null;
+        
+        let chartInstances = {};
 
         const loginScreen = document.getElementById('loginScreen');
         const dashboardScreen = document.getElementById('dashboardScreen');
@@ -163,6 +227,39 @@
             showLogin();
         });
 
+        // HELPER STATISTIK
+        function calcMean(arr) {
+            if (!arr.length) return 0;
+            return arr.reduce((a, b) => a + b, 0) / arr.length;
+        }
+
+        function calcStdDev(arr, mean) {
+            if (arr.length <= 1) return 0;
+            const variance = arr.reduce((sq, val) => sq + Math.pow(val - mean, 2), 0) / arr.length;
+            return Math.sqrt(variance);
+        }
+
+        function getLinearTrend(yValues) {
+            const n = yValues.length;
+            if (n === 0) return [];
+            let sumX = 0, sumY = 0, sumXY = 0, sumXX = 0;
+            for (let i = 0; i < n; i++) {
+                sumX += i;
+                sumY += yValues[i];
+                sumXY += i * yValues[i];
+                sumXX += i * i;
+            }
+            const slope = (n * sumXY - sumX * sumY) / (n * sumXX - sumX * sumX) || 0;
+            const intercept = (sumY - slope * sumX) / n || 0;
+            return yValues.map((_, i) => slope * i + intercept);
+        }
+
+        function formatIDR(val) {
+            const isNegative = val < 0;
+            const formatted = Math.abs(val).toLocaleString('id-ID', { maximumFractionDigits: 0 });
+            return (isNegative ? '-Rp ' : 'Rp ') + formatted;
+        }
+
         async function loadDashboardData() {
             const { data, error } = await supabaseClient
                 .from('transactions')
@@ -174,6 +271,10 @@
                 return;
             }
 
+            processAndRenderData(data);
+        }
+
+        function processAndRenderData(data) {
             let totalIncome = 0;
             let totalExpense = 0;
 
@@ -182,45 +283,247 @@
                 if (tx.type === 'EXPENSE') totalExpense += Number(tx.amount);
             });
 
-            document.getElementById('kpiTotalTx').innerText = data.length;
-            document.getElementById('kpiIncome').innerText = 'Rp ' + totalIncome.toLocaleString('id-ID');
-            document.getElementById('kpiExpense').innerText = 'Rp ' + totalExpense.toLocaleString('id-ID');
-            document.getElementById('kpiNet').innerText = 'Rp ' + (totalIncome - totalExpense).toLocaleString('id-ID');
+            const netCashflow = totalIncome - totalExpense;
+            const cashflowRatio = totalIncome > 0 ? (netCashflow / totalIncome) * 100 : 0;
 
-            renderChart(data);
+            // Grouping by dates
+            const dateMap = {};
+            let runningBalance = 0;
+
+            data.forEach(tx => {
+                const d = tx.date.split('T')[0];
+                if (!dateMap[d]) {
+                    dateMap[d] = { income: 0, expense: 0, cashflow: 0 };
+                }
+                const amt = Number(tx.amount);
+                if (tx.type === 'INCOME') dateMap[d].income += amt;
+                if (tx.type === 'EXPENSE') dateMap[d].expense += amt;
+                dateMap[d].cashflow = dateMap[d].income - dateMap[d].expense;
+            });
+
+            const sortedDates = Object.keys(dateMap).sort();
+            const dailyIncomes = [];
+            const dailyExpenses = [];
+            const dailyCashflows = [];
+            const dailyBalances = [];
+            const dailyRatios = [];
+
+            sortedDates.forEach(d => {
+                const inc = dateMap[d].income;
+                const exp = dateMap[d].expense;
+                const cf = dateMap[d].cashflow;
+                runningBalance += cf;
+
+                dailyIncomes.push(inc);
+                dailyExpenses.push(exp);
+                dailyCashflows.push(cf);
+                dailyBalances.push(runningBalance);
+                dailyRatios.push(inc > 0 ? (cf / inc) * 100 : (cf < 0 ? -100 : 0));
+            });
+
+            // Grouping by Month
+            const monthMap = {};
+            data.forEach(tx => {
+                if (tx.type === 'EXPENSE') {
+                    const m = tx.date.substring(0, 7); // YYYY-MM
+                    monthMap[m] = (monthMap[m] || 0) + Number(tx.amount);
+                }
+            });
+            const monthlyExpenses = Object.values(monthMap);
+
+            // Update KPI Cards
+            document.getElementById('kpiTotalTx').innerText = data.length;
+            document.getElementById('kpiIncome').innerText = formatIDR(totalIncome);
+            document.getElementById('kpiExpense').innerText = formatIDR(totalExpense);
+            document.getElementById('kpiNet').innerText = formatIDR(netCashflow);
+            document.getElementById('kpiBalance').innerText = formatIDR(runningBalance);
+            
+            const ratioElem = document.getElementById('kpiRatio');
+            const ratioBadge = document.getElementById('ratioBadge');
+            ratioElem.innerText = cashflowRatio.toFixed(1) + '%';
+            if (cashflowRatio >= 25) {
+                ratioElem.className = 'text-lg md:text-xl font-black text-neonGreen';
+                ratioBadge.innerText = 'TARGET MET';
+                ratioBadge.className = 'text-[10px] px-1.5 py-0.5 rounded font-bold uppercase bg-emerald-950 text-emerald-400 border border-emerald-800';
+            } else {
+                ratioElem.className = 'text-lg md:text-xl font-black text-neonRed';
+                ratioBadge.innerText = 'BELOW TARGET';
+                ratioBadge.className = 'text-[10px] px-1.5 py-0.5 rounded font-bold uppercase bg-red-950 text-red-400 border border-red-800';
+            }
+
+            // Calculate Rekapitulasi Periodik
+            renderRekapTable({
+                incomes: dailyIncomes,
+                expenses: dailyExpenses,
+                cashflows: dailyCashflows,
+                balances: dailyBalances,
+                dailyExpenses: dailyExpenses,
+                monthlyExpenses: monthlyExpenses
+            });
+
+            // Render Charts
+            renderCharts(sortedDates.slice(-30), {
+                incomes: dailyIncomes.slice(-30),
+                expenses: dailyExpenses.slice(-30),
+                cashflows: dailyCashflows.slice(-30),
+                balances: dailyBalances.slice(-30),
+                ratios: dailyRatios.slice(-30)
+            });
         }
 
-        function renderChart(data) {
-            const ctx = document.getElementById('mainChart').getContext('2d');
-            
-            const dates = [...new Set(data.map(d => d.date.split('T')[0]))].slice(-20);
-            const incomes = dates.map(date => {
-                return data.filter(d => d.date.startsWith(date) && d.type === 'INCOME')
-                           .reduce((sum, d) => sum + Number(d.amount), 0);
-            });
-            const expenses = dates.map(date => {
-                return data.filter(d => d.date.startsWith(date) && d.type === 'EXPENSE')
-                           .reduce((sum, d) => sum + Number(d.amount), 0);
+        function renderRekapTable(metrics) {
+            const categories = [
+                { name: 'Income', data: metrics.incomes },
+                { name: 'Outcome', data: metrics.expenses },
+                { name: 'Cashflow', data: metrics.cashflows },
+                { name: 'Balance', data: metrics.balances },
+                { name: 'Harian', data: metrics.dailyExpenses },
+                { name: 'Bulanan', data: metrics.monthlyExpenses }
+            ];
+
+            const stats = categories.map(cat => {
+                const arr = cat.data;
+                const avg = calcMean(arr);
+                const dev = calcStdDev(arr, avg);
+                const max = arr.length ? Math.max(...arr) : 0;
+                const min = arr.length ? Math.min(...arr) : 0;
+                return {
+                    avg, dev, max, min,
+                    bestScenario: cat.name === 'Outcome' || cat.name === 'Harian' || cat.name === 'Bulanan' ? avg - dev : avg + dev,
+                    badScenario: cat.name === 'Outcome' || cat.name === 'Harian' || cat.name === 'Bulanan' ? avg + dev : avg - dev
+                };
             });
 
-            if (myChart) myChart.destroy();
+            const rowsHtml = `
+                <tr>
+                    <td class="p-3 font-bold text-white">AVG (Rata-Rata)</td>
+                    <td class="p-3 text-right text-emerald-400">${formatIDR(stats[0].avg)}</td>
+                    <td class="p-3 text-right text-red-400">${formatIDR(stats[1].avg)}</td>
+                    <td class="p-3 text-right text-cyan-400">${formatIDR(stats[2].avg)}</td>
+                    <td class="p-3 text-right text-purple-400">${formatIDR(stats[3].avg)}</td>
+                    <td class="p-3 text-right">${formatIDR(stats[4].avg)}</td>
+                    <td class="p-3 text-right">${formatIDR(stats[5].avg)}</td>
+                </tr>
+                <tr class="bg-hudBg/30">
+                    <td class="p-3 font-bold text-slate-400">DEV (Standar Deviasi)</td>
+                    <td class="p-3 text-right text-slate-300">${formatIDR(stats[0].dev)}</td>
+                    <td class="p-3 text-right text-slate-300">${formatIDR(stats[1].dev)}</td>
+                    <td class="p-3 text-right text-slate-300">${formatIDR(stats[2].dev)}</td>
+                    <td class="p-3 text-right text-slate-300">${formatIDR(stats[3].dev)}</td>
+                    <td class="p-3 text-right text-slate-300">${formatIDR(stats[4].dev)}</td>
+                    <td class="p-3 text-right text-slate-300">${formatIDR(stats[5].dev)}</td>
+                </tr>
+                <tr>
+                    <td class="p-3 font-bold text-slate-300">MAX (Maksimum)</td>
+                    <td class="p-3 text-right text-emerald-400">${formatIDR(stats[0].max)}</td>
+                    <td class="p-3 text-right text-red-400">${formatIDR(stats[1].max)}</td>
+                    <td class="p-3 text-right text-cyan-400">${formatIDR(stats[2].max)}</td>
+                    <td class="p-3 text-right text-purple-400">${formatIDR(stats[3].max)}</td>
+                    <td class="p-3 text-right">${formatIDR(stats[4].max)}</td>
+                    <td class="p-3 text-right">${formatIDR(stats[5].max)}</td>
+                </tr>
+                <tr class="bg-hudBg/30">
+                    <td class="p-3 font-bold text-slate-300">MIN (Minimum)</td>
+                    <td class="p-3 text-right text-emerald-400">${formatIDR(stats[0].min)}</td>
+                    <td class="p-3 text-right text-red-400">${formatIDR(stats[1].min)}</td>
+                    <td class="p-3 text-right text-cyan-400">${formatIDR(stats[2].min)}</td>
+                    <td class="p-3 text-right text-purple-400">${formatIDR(stats[3].min)}</td>
+                    <td class="p-3 text-right">${formatIDR(stats[4].min)}</td>
+                    <td class="p-3 text-right">${formatIDR(stats[5].min)}</td>
+                </tr>
+                <tr class="border-t border-hudBorder bg-emerald-950/20">
+                    <td class="p-3 font-bold text-emerald-400">AVG x DEV (Best Scenario)</td>
+                    <td class="p-3 text-right font-bold text-emerald-400">${formatIDR(stats[0].bestScenario)}</td>
+                    <td class="p-3 text-right font-bold text-emerald-400">${formatIDR(stats[1].bestScenario)}</td>
+                    <td class="p-3 text-right font-bold text-emerald-400">${formatIDR(stats[2].bestScenario)}</td>
+                    <td class="p-3 text-right font-bold text-emerald-400">${formatIDR(stats[3].bestScenario)}</td>
+                    <td class="p-3 text-right font-bold text-emerald-400">${formatIDR(stats[4].bestScenario)}</td>
+                    <td class="p-3 text-right font-bold text-emerald-400">${formatIDR(stats[5].bestScenario)}</td>
+                </tr>
+                <tr class="bg-red-950/20">
+                    <td class="p-3 font-bold text-red-400">AVG x DEV (Bad Scenario)</td>
+                    <td class="p-3 text-right font-bold text-red-400">${formatIDR(stats[0].badScenario)}</td>
+                    <td class="p-3 text-right font-bold text-red-400">${formatIDR(stats[1].badScenario)}</td>
+                    <td class="p-3 text-right font-bold text-red-400">${formatIDR(stats[2].badScenario)}</td>
+                    <td class="p-3 text-right font-bold text-red-400">${formatIDR(stats[3].badScenario)}</td>
+                    <td class="p-3 text-right font-bold text-red-400">${formatIDR(stats[4].badScenario)}</td>
+                    <td class="p-3 text-right font-bold text-red-400">${formatIDR(stats[5].badScenario)}</td>
+                </tr>
+            `;
 
-            myChart = new Chart(ctx, {
+            document.getElementById('rekapTableBody').innerHTML = rowsHtml;
+        }
+
+        function renderCharts(labels, series) {
+            // Chart 1: Cashflow Graph (Bar + Line)
+            if (chartInstances.cashflow) chartInstances.cashflow.destroy();
+            const ctx1 = document.getElementById('cashflowChart').getContext('2d');
+            chartInstances.cashflow = new Chart(ctx1, {
                 type: 'bar',
                 data: {
-                    labels: dates,
+                    labels: labels,
                     datasets: [
-                        { label: 'Pemasukan', data: incomes, backgroundColor: '#10b981' },
-                        { label: 'Pengeluaran', data: expenses, backgroundColor: '#ef4444' }
+                        { label: 'Income', data: series.incomes, backgroundColor: '#10b981' },
+                        { label: 'Outcome', data: series.expenses, backgroundColor: '#ef4444' },
+                        { label: 'Net Cashflow', data: series.cashflows, type: 'line', borderColor: '#06b6d4', borderWidth: 2, fill: false }
                     ]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    plugins: { legend: { labels: { color: '#fff' } } },
+                    plugins: { legend: { labels: { color: '#94a3b8', font: { size: 10 } } } },
                     scales: {
-                        x: { ticks: { color: '#94a3b8' }, grid: { color: '#1f2937' } },
-                        y: { ticks: { color: '#94a3b8' }, grid: { color: '#1f2937' } }
+                        x: { ticks: { color: '#64748b', font: { size: 9 } }, grid: { color: '#1f2937' } },
+                        y: { ticks: { color: '#64748b', font: { size: 9 } }, grid: { color: '#1f2937' } }
+                    }
+                }
+            });
+
+            // Chart 2: Cashflow Ratio (%)
+            if (chartInstances.ratio) chartInstances.ratio.destroy();
+            const ctx2 = document.getElementById('ratioChart').getContext('2d');
+            const targetLine = new Array(labels.length).fill(25);
+            chartInstances.ratio = new Chart(ctx2, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        { label: 'Ratio (%)', data: series.ratios, borderColor: '#10b981', backgroundColor: 'rgba(16, 185, 129, 0.1)', fill: true, tension: 0.2 },
+                        { label: 'Target (>25%)', data: targetLine, borderColor: '#f59e0b', borderDash: [5, 5], borderWidth: 1.5, pointRadius: 0 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { labels: { color: '#94a3b8', font: { size: 10 } } } },
+                    scales: {
+                        x: { ticks: { color: '#64748b', font: { size: 9 } }, grid: { color: '#1f2937' } },
+                        y: { ticks: { color: '#64748b', font: { size: 9 } }, grid: { color: '#1f2937' } }
+                    }
+                }
+            });
+
+            // Chart 3: Savings / Balance Trend (Line + Linear Trendline)
+            if (chartInstances.balance) chartInstances.balance.destroy();
+            const ctx3 = document.getElementById('balanceChart').getContext('2d');
+            const trendline = getLinearTrend(series.balances);
+
+            chartInstances.balance = new Chart(ctx3, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        { label: 'Balance', data: series.balances, borderColor: '#c084fc', backgroundColor: 'rgba(192, 132, 252, 0.1)', fill: true },
+                        { label: 'Trend (Linear)', data: trendline, borderColor: '#06b6d4', borderDash: [4, 4], pointRadius: 0, borderWidth: 1.5 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { labels: { color: '#94a3b8', font: { size: 10 } } } },
+                    scales: {
+                        x: { ticks: { color: '#64748b', font: { size: 9 } }, grid: { color: '#1f2937' } },
+                        y: { ticks: { color: '#64748b', font: { size: 9 } }, grid: { color: '#1f2937' } }
                     }
                 }
             });
